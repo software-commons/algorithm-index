@@ -1,0 +1,47 @@
+# A9. Replay a changed premise
+
+## Operation brief
+
+Question. Which selected questions must a reader revisit after a change to a
+precise prerequisite? Compare decisions in a frozen input graph at a supplied
+instant. The graph can come from the current AI-1 inventory or a bounded
+example. Preserve the old snapshot for historical replay. The simulation
+has no authority to edit any record, accept a successor or issue a decision.
+
+Keep exact record identities, body digests, dependencies, deadlines, and
+review inputs. A graph entry identifies the revision the reader used.
+A later revision has a distinct identity even if its statement is unchanged.
+An incident on an old revision is a reason to withhold an affected answer.
+It cannot resolve an old question by substituting a new record.
+Conservatively include contextual and contrary inputs among the triggers
+for reinspection. Do not count them as supporting evidence.
+
+## Expected results fixed before implementation
+
+* For the current input, the 26 bound dimensions depend on six distinct
+  support sources. An incident on key-count revision 1 must reach all six
+  associated claims and leave the other twenty unchanged. A change to just
+  one claim must leave the other 25 intact. An unchanged replay of the
+  historical question must reproduce the old digest.
+* In a synthetic diamond, a source feeds two premises, both of which feed
+  one conclusion. The incident reaches that conclusion once. Include both
+  paths. A different source with the same local name under another revision
+  remains separate. Changing that other revision must leave the diamond
+  unchanged. Carry multiple incident reasons without suppressing either.
+* At a declared SCES due second the record is still in its review interval.
+  One second later withhold all dependent answers. Date passage alone
+  cannot prove current eligibility. An incident takes effect at its recorded
+  instant. Keep later incidents out of earlier historical observations.
+* Reject a cycle, a missing input, a duplicate identity, conflicting pins,
+  an unrecognized change, a stale snapshot, a tampered replay, or a
+  non-increasing successor revision. Reordering nodes and edges in JSON
+  does not change a well-formed graph's meaning.
+
+## Scope
+
+Replay operates on a graph of revisions, separate from runtime algorithm
+traces. It cannot infer that two differently identified claims are equivalent.
+A clean impact analysis means only that this input shows no incident or
+elapsed deadline in the reviewed paths. Qualification, rights, corrections
+after the observation, independent proof and deployment all require separate
+checks. Never apply an unchanged historical record to a new use without them.
