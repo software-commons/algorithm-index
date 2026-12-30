@@ -2,7 +2,7 @@
 
 Inspect abstract operations, their assumptions and the evidence for each
 guarantee. The [offline research kit](OFFLINE.md) is under development.
-There is no active selection, qualified release, live trust or index license.
+There is no active selection, qualified release or live trust.
 
 ## What does a search cost?
 
@@ -55,3 +55,7 @@ do not rank algorithms or predict timings. Language bindings, product
 support and hardware performance are outside this index.
 
 [Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md)
+
+## License and attribution
+
+For authorized original contributions, [Apache-2.0](LICENSE) covers code and tests. [CC BY 4.0](LICENSE-DATA) covers data and documentation. Credit Software Commons Algorithm Index contributors and retain individual credits. See [NOTICE](NOTICE) for attribution, exclusions and upstream terms. Existing grants and specific notices remain in effect.
