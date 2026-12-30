@@ -1,22 +1,57 @@
 # Algorithm Index
 
-Compare algorithms and data structures by the work they perform and the guarantees they offer.
+Inspect abstract operations, their assumptions and the evidence for each
+guarantee. The [offline research kit](OFFLINE.md) is under development.
+There is no active selection, qualified release, live trust or index license.
 
-**Planned.** This charter describes intended work. It provides no dataset, implementation, qualification or release.
+## What does a search cost?
 
-## Intended coverage
+A [lower-bound search](research/lower-bound.md) can have logarithmic
+comparison cost while taking linear forward steps. Ask for the resource,
+access model and input regime separately. The partition boundary alone
+cannot confirm first equality. Use the exact claim ID to inspect the
+conditions and follow its source locator.
 
-Procedure variants, invariants, operation costs, input assumptions and worst-case, expected or amortized bounds.
+The [priority pilot](research/priority-pilot.md) tests strict updates by
+integer identity and the ambiguity of a priority shared by two entries.
+The [array study](research/arrays.md) separates a single growth step from
+a prefix of appends. The [sorting study](research/sorting.md) tracks equal
+origins and distinguishes counter cells from other storage.
 
-Library support and measured performance are outside scope.
+## Build a development kit
 
-## Illustrative questions
+Use separate clean exports of [the pinned policy](https://github.com/software-commons/.github/tree/ab26f278422772f2d9e5d4dd016407d14372a710)
+and [Commons Engine 1.1.1](https://github.com/software-commons/commons-engine/tree/a86b40ced8a6c064b47033a14bcfcbd16f16a35f).
+In an isolated Python 3.12 environment install the pinned
+`tools/sces/requirements.txt` from the policy export. Set PYTHONPATH to
+the root of the reader export. The reader has no third-party runtime
+dependencies. The commands below assume the policy export is ../policy.
 
-- Which priority queue operations preserve ordering after an update?
-- Under what input assumptions does a search bound hold?
+```sh
+python -B -m unittest discover -s tests
+python -B -m tools.check_research ../policy
+python -B -m tools.test_research ../policy
+python -B -m tools.test_offline
+python -B -m tools.kit ../policy ../research-kit.zip
+python -B -m tools.replay ../research-kit.zip
+```
 
-## Evidence and limitations
+The kit builder checks the engine inventory and bundles the unmodified
+reader with its license and notices. Only use a trusted code checkout.
+Keep restricted source bytes outside the kit. Source records state terms
+and controlled reinspection routes. The data ZIP carries exact evidence
+and excludes executable reader files.
 
-Original papers, proofs and errata should identify the cost model and preconditions. A bound alone cannot predict elapsed time.
+## Maintenance and scope
+
+Follow [adoption and authority](ADOPTION.md), the [research plan](research/brief.md)
+and [inventory reconciliation](research/omissions.md). See
+[the current coverage counts](registry/coverage/current.json) and
+[the frozen baseline](registry/coverage/snapshots/ai-1.json).
+Only reviewed question bindings appear as searchable research claims.
+The research projection lacks full variant coverage, automatic premise
+resolution, qualification and release history. Raw field comparisons
+do not rank algorithms or predict timings. Language bindings, product
+support and hardware performance are outside this index.
 
 [Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md)
