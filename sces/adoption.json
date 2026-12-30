@@ -1,0 +1,82 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/algorithm-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "subject",
+        "variant"
+      ],
+      "categories": [
+        "documented",
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "operation-contract": {
+      "scope_dimensions": [
+        "subject",
+        "variant",
+        "operation"
+      ],
+      "categories": [
+        "documented",
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "invariant": {
+      "scope_dimensions": [
+        "subject",
+        "variant",
+        "operation"
+      ],
+      "categories": [
+        "documented",
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "resource-bound": {
+      "scope_dimensions": [
+        "subject",
+        "variant",
+        "operation",
+        "resource",
+        "model",
+        "regime",
+        "quantifier"
+      ],
+      "categories": [
+        "documented",
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "property": {
+      "scope_dimensions": [
+        "subject",
+        "variant",
+        "operation"
+      ],
+      "categories": [
+        "documented",
+        "normative"
+      ],
+      "targeted_review": true
+    },
+    "relation": {
+      "scope_dimensions": [
+        "subject",
+        "variant"
+      ],
+      "categories": [
+        "documented",
+        "normative"
+      ],
+      "targeted_review": true
+    }
+  }
+}
