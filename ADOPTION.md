@@ -61,3 +61,15 @@ formal guarantee. Keep normative for governing definitions. Each predicate
 may involve these distinctions, including identity and relation mappings.
 Preserve the original pin, review requirement and dimensions. There are no
 existing claims to migrate. See [the research plan](research/brief.md).
+
+## Validate reviewed research before selection
+
+Use the same policy checkout and Python environment as the SCES validator.
+Run `python -B -m tools.check_research PATH_TO_PINNED_POLICY` and
+`python -B -m tools.test_research PATH_TO_PINNED_POLICY` from the index root.
+The first verifies the exact validator bytes before loading it, then checks
+the policy bundle, registry, candidate and coverage schemas and eligibility
+of each bound claim with the current clock. The second works on disposable
+copies to check rejection of self-review, expiration and changed tooling.
+No command grants approval. Run the original SCES validation independently
+against the trusted base as well.

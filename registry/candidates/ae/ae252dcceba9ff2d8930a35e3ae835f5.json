@@ -1,4 +1,9 @@
 {
+  "bindings": {
+    "search/advances": "lb-forward-advances--1",
+    "search/comparisons": "lb-forward-comparisons--1",
+    "search/partition": "lb-forward-partition--1"
+  },
   "disposition": "included",
   "family": "P2",
   "id": "ae252dcceba9ff2d8930a35e3ae835f5",
@@ -7,13 +12,13 @@
   "questions": {
     "search": {
       "absence": "unresolved",
-      "advances": "unresolved",
-      "comparisons": "unresolved",
+      "advances": "verified",
+      "comparisons": "verified",
       "equivalence": "unresolved",
       "first-equal": "unresolved",
       "mutation": "unresolved",
       "ordering": "unresolved",
-      "partition": "unresolved",
+      "partition": "verified",
       "repeated-query": "unresolved",
       "setup": "unresolved"
     }

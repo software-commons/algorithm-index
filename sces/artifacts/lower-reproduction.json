@@ -1,0 +1,113 @@
+{
+  "columns": "length,valid,excluded,max comparisons,max random operations,max forward increments",
+  "domain": "All words of lengths 1..8 over 0,1,2 with key 1. Examples use key 2. Null denotes a failed partition precondition.",
+  "example_columns": "cut,comparisons,random operations,forward increments",
+  "examples": {
+    "[0, 4, 2]": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "[1, 1, 1, 1, 1, 1, 1, 1]": [
+      8,
+      3,
+      6,
+      16
+    ],
+    "[1, 3]": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "[1]": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "[2, 2]": [
+      0,
+      2,
+      2,
+      3
+    ],
+    "[4, 1]": null,
+    "absolute ordering [-2,2]": [
+      0,
+      2,
+      2,
+      3
+    ]
+  },
+  "method": "\nfrom itertools import product\ndef inspect(a, key, rank=lambda x:x):\n    flags = [rank(v)<rank(key) for v in a]\n    cut = sum(flags)\n    if flags != [True]*cut+[False]*(len(a)-cut):\n        return None\n    lo, hi = 0,len(a)\n    comparisons, jumps, increments = 0, 1, len(a) # initial distance\n    while lo < hi:\n        mid = (lo+hi)//2\n        comparisons += 1\n        jumps += int(mid>lo)\n        increments += mid-lo\n        if rank(a[mid]) < rank(key):\n            lo = mid+1\n            increments += 1\n            jumps += 1\n        else:\n            hi = mid\n    assert cut == lo\n    assert comparisons <= len(a).bit_length()\n    assert increments <= 2*len(a) and jumps <= 1+2*comparisons\n    return [cut, comparisons, jumps, increments]\nrows = []\nfor n in range(1,9):\n    outcomes = [inspect(a,1) for a in product(range(3), repeat=n)]\n    valid = [x for x in outcomes if x]\n    rows.append([n,len(valid),len(outcomes)-len(valid),*map(max,zip(*valid))][0:3]+list(map(max,zip(*valid)))[1:])\nexamples = {str(a):inspect(a,2) for a in [[0,4,2],[1,3],[2,2],[1],[4,1],[1]*8]}\nexamples['absolute ordering [-2,2]'] = inspect([-2,2],2,abs)\n",
+  "python": "3.13.5",
+  "rows": [
+    [
+      1,
+      3,
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      7,
+      2,
+      2,
+      3,
+      4
+    ],
+    [
+      3,
+      15,
+      12,
+      2,
+      4,
+      6
+    ],
+    [
+      4,
+      31,
+      50,
+      3,
+      4,
+      8
+    ],
+    [
+      5,
+      63,
+      180,
+      3,
+      5,
+      10
+    ],
+    [
+      6,
+      127,
+      602,
+      3,
+      5,
+      12
+    ],
+    [
+      7,
+      255,
+      1932,
+      3,
+      6,
+      14
+    ],
+    [
+      8,
+      511,
+      6050,
+      4,
+      6,
+      16
+    ]
+  ],
+  "units": "Model counts one random-access distance, each nonzero offset and each successor as individual operations. Forward distance takes n increments and offsets take their length. Same midpoint decisions."
+}

@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "83beee9ab5b47f39962d63be48cac34ca2f202df2c0de2633eb2629557bf395d",
+  "dimension": "partition",
+  "rationale": "Under random-access indexing, the N4950 lower-bound contract returns the boundary immediately after the maximal prefix satisfying comp(element, key), including the end when all elements pass. A boundary alone cannot certify membership or identify the first equivalent element under partition alone. Ordering equivalence may differ from equality."
+}

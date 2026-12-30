@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "ddead59551e8efd4768cf02320cf54d52318c074804baed0c5c1f59aafaa680c",
+  "dimension": "advances",
+  "rationale": "N4950 describes a logarithmic upper bound in n on steps through the range for binary lower bound with random-access indexing. General describes traversal steps without a precise primitive count. No normative movement requirement or total index distance is asserted."
+}

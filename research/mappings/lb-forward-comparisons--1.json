@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "b267a9be80285a43998e102d8c182061c2bcc12ce6ed8e117fc229b2a919993d",
+  "dimension": "comparisons",
+  "rationale": "With forward-only iteration without random access, the N4950 lower-bound contract permits at most log2(n) + O(1) comparisons in one search. Projection costs and iterator movements are outside this count."
+}

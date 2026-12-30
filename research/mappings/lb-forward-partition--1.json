@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "0846ceb12949c407b5f0ec101f2bfe4071ec71410013ab3a78c18030d88cb439",
+  "dimension": "partition",
+  "rationale": "Under forward-only iteration without random access, the N4950 lower-bound contract returns the boundary immediately after the maximal prefix satisfying comp(element, key), including the end when all elements pass. A boundary alone cannot certify membership or identify the first equivalent element under partition alone. Ordering equivalence may differ from equality."
+}
