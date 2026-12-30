@@ -1,4 +1,9 @@
 {
+  "bindings": {
+    "index/capacity": "fixed-length--1",
+    "index/failure": "fixed-bounds--1",
+    "index/position": "fixed-index--1"
+  },
   "disposition": "included",
   "family": "P1",
   "id": "ad95ac8a53123fc6e5dd6271a9bab54c",
@@ -7,9 +12,9 @@
   "questions": {
     "index": {
       "allocation": "unresolved",
-      "capacity": "unresolved",
-      "failure": "unresolved",
-      "position": "unresolved",
+      "capacity": "verified",
+      "failure": "verified",
+      "position": "verified",
       "predecessor": "unresolved",
       "sequence-cost": "unresolved",
       "spare-space": "unresolved",
