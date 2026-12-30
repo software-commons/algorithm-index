@@ -1,0 +1,13 @@
+{
+  "disposition": "excluded",
+  "family": "P4",
+  "id": "aefeecb593b6a47b857638c3cecf44eb",
+  "label": "Dictionary-backed inverse mapping",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P4 with research/omissions.md",
+  "questions": {
+    "scope": {
+      "eligibility": "outside"
+    }
+  },
+  "reason": "Retain as a separate lead. No transfer of dense direct address guarantees to dictionary lookup."
+}

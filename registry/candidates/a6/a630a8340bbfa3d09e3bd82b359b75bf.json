@@ -1,0 +1,34 @@
+{
+  "disposition": "included",
+  "family": "P1",
+  "id": "a630a8340bbfa3d09e3bd82b359b75bf",
+  "label": "Linked FIFO with tail",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P1 with research/omissions.md",
+  "questions": {
+    "dequeue": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "copy": "unresolved",
+      "overflow": "unresolved",
+      "underflow": "unresolved",
+      "wraparound": "unresolved"
+    },
+    "enqueue": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "copy": "unresolved",
+      "overflow": "unresolved",
+      "underflow": "unresolved",
+      "wraparound": "unresolved"
+    },
+    "peek": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "copy": "unresolved",
+      "overflow": "unresolved",
+      "underflow": "unresolved",
+      "wraparound": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P1 under AI-1."
+}

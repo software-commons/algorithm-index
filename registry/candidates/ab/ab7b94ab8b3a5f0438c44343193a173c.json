@@ -1,0 +1,13 @@
+{
+  "disposition": "excluded",
+  "family": "P4",
+  "id": "ab7b94ab8b3a5f0438c44343193a173c",
+  "label": "Functional priority search tree",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P4 with research/omissions.md",
+  "questions": {
+    "scope": {
+      "eligibility": "outside"
+    }
+  },
+  "reason": "A distinct tree representation outside the selected heap and array contrasts."
+}

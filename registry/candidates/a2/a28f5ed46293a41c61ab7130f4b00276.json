@@ -1,0 +1,22 @@
+{
+  "disposition": "included",
+  "family": "P6",
+  "id": "a28f5ed46293a41c61ab7130f4b00276",
+  "label": "Directed adjacency lists Stack DFS",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P6 with research/omissions.md",
+  "questions": {
+    "traverse": {
+      "all-components": "unresolved",
+      "cycles": "unresolved",
+      "direction": "unresolved",
+      "forest": "unresolved",
+      "frontier": "unresolved",
+      "initialization": "unresolved",
+      "reachability": "unresolved",
+      "starts": "unresolved",
+      "storage": "unresolved",
+      "visits": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P6 under AI-1."
+}

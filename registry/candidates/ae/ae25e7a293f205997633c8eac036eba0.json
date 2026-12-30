@@ -1,0 +1,22 @@
+{
+  "disposition": "included",
+  "family": "P2",
+  "id": "ae25e7a293f205997633c8eac036eba0",
+  "label": "Linear first match",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P2 with research/omissions.md",
+  "questions": {
+    "search": {
+      "absence": "unresolved",
+      "advances": "unresolved",
+      "comparisons": "unresolved",
+      "equivalence": "unresolved",
+      "first-equal": "unresolved",
+      "mutation": "unresolved",
+      "ordering": "unresolved",
+      "partition": "unresolved",
+      "repeated-query": "unresolved",
+      "setup": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P2 under AI-1."
+}
