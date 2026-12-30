@@ -27,7 +27,19 @@ def encode(document):
     return (json.dumps(document, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
-def check_binding(root, row, operation, dimension, ref):
+def dispositions(root):
+    """Index each exact target once per report, without caching across edits."""
+    latest = {}
+    for path in (root / "sces/records/disposition").glob("*.json"):
+        event = read(path)
+        target = event["target"]
+        key = target["kind"], target["id"], target["revision"]
+        if key not in latest or event["revision"] > latest[key]["revision"]:
+            latest[key] = event
+    return latest
+
+
+def check_binding(root, row, operation, dimension, ref, latest):
     if not re.fullmatch(r"[a-z][a-z0-9-]*--[1-9][0-9]*", ref):
         raise ValueError("invalid claim reference")
     records = root / "sces/records"
@@ -41,15 +53,12 @@ def check_binding(root, row, operation, dimension, ref):
     if (mapping["claim_sha256"] != digest or mapping["dimension"] != dimension
             or not mapping["rationale"].strip()):
         raise ValueError("question scope")
-    target = {k: claim[k] for k in ("kind", "id", "revision")}
-    history = [d for d in map(read, (records / "disposition").glob("*.json"))
-               if d["target"] == target]
-    current = max(history, key=lambda d: d["revision"], default={})
+    current = latest.get(("claim", claim["id"], claim["revision"]), {})
     if (current.get("evidence"), current.get("verification")) != ("supported", "independently-reviewed"):
         raise ValueError("unreviewed binding")
 
 
-def inspect(root, row, path):
+def inspect(root, row, path, latest=None):
     uid = row["id"]
     if not re.fullmatch("[a-f0-9]{32}", uid) or path != Path(uid[:2], uid + ".json"):
         raise ValueError("identity or shard")
@@ -71,7 +80,9 @@ def inspect(root, row, path):
             key = f"{op}/{name}"
             if state == "verified":
                 verified.add(key)
-                check_binding(root, row, op, name, row.get("bindings", {}).get(key, ""))
+                if latest is None:
+                    latest = dispositions(root)
+                check_binding(root, row, op, name, row.get("bindings", {}).get(key, ""), latest)
             if state in {"outside", "inapplicable"} and row["disposition"] == "included":
                 if not row.get("reasons", {}).get(key, "").strip():
                     raise ValueError("missing exclusion rationale")
@@ -84,10 +95,11 @@ def inspect(root, row, path):
 def report(root=ROOT):
     candidates = root / "registry/candidates"
     subjects = {}
+    latest = dispositions(root)
     counts, families, depth, operations = Counter(), Counter(), Counter(), Counter()
     for path in sorted(candidates.rglob("*.json")):
         row = read(path)
-        states = inspect(root, row, path.relative_to(candidates))
+        states = inspect(root, row, path.relative_to(candidates), latest)
         uid = row["id"]
         if uid in subjects:
             raise ValueError("duplicate identity")

@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "6a93d26b3d9a2b240cb29f496f66c01a21e4e8ca1590c656518f375d770d383a",
+  "dimension": "comparisons",
+  "rationale": "With random-access indexing, the N4950 lower-bound contract permits at most log2(n) + O(1) comparisons in one search. Projection costs and iterator movements are outside this count."
+}
