@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "c9cb7c60a3bc0e670332686fbb049cc2286a488f63d49620b5a360fb2332ef9a",
+  "dimension": "ordering",
+  "rationale": "Nipkow reports sorted output for top-down list merge sort. Linear order on elements. No conclusion about a partial order."
+}

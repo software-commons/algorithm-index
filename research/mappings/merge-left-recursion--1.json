@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "1e7d09f9180177ba77043a508509e2d2f5a8e6c46d9338007c356eb61a64f1f3",
+  "dimension": "recursion",
+  "rationale": "For n greater than one, msort recursively sorts the prefix of length floor(n/2) and the remaining suffix before merging. Only the recursive split is described. The recursive merge has its own call structure. No stack bound follows."
+}

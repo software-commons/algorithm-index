@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "64480a25ebe81822ded15318037778dd25a64232c5ab991f745c3c181f37de30",
+  "dimension": "key-range",
+  "rationale": "The counting procedure accepts nonnegative integer keys strictly below the supplied k. The number of distinct observed keys alone does not specify the index range."
+}

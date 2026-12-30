@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "90286930c82a4499f918d8218c73ee7ba54c3733c5b7470b819d8207b9865544",
+  "dimension": "permutation",
+  "rationale": "Nipkow reports equality of input and output multisets for top-down list merge sort. Multiset equality alone leaves relative order unresolved."
+}

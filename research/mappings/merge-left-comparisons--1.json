@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "10d69ac3c0a08a075191e5b737ccd962b8007a08591ec4a1177560faed85cfde",
+  "dimension": "comparisons",
+  "rationale": "Nipkow reports at most n log2(n) element comparisons for top-down list merge sort at power-of-two lengths. Upper bound only. Excludes other lengths, traversal, allocation and elapsed time."
+}

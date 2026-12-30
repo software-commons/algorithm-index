@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "eba623e935e62cf79c15402b53b58b16bbe04f199fa1f4c105c6c1343af9fbcb",
+  "dimension": "comparisons",
+  "rationale": "The counting procedure makes zero comparisons between input keys. Excludes loop tests, array accesses, arithmetic and input validation. Zero key comparisons gives no running time estimate."
+}

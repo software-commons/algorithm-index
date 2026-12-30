@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "8df20ccfdefd61895b7c31f0fb19656335c0cfc8d67066012f3a9df8568142e2",
+  "dimension": "permutation",
+  "rationale": "The high-level proof reports that the integer output is a permutation of the input. N equals the whole input length. The earlier generic adjacent-index clause is not used as a literal executable specification."
+}

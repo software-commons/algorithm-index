@@ -1,4 +1,12 @@
 {
+  "bindings": {
+    "sort/comparisons": "count-reverse-comparisons--1",
+    "sort/key-range": "count-reverse-key-range--1",
+    "sort/ordering": "count-reverse-ordering--1",
+    "sort/permutation": "count-reverse-permutation--1",
+    "sort/stability": "count-reverse-stability--1",
+    "sort/workspace": "count-reverse-workspace--1"
+  },
   "disposition": "included",
   "family": "P5",
   "id": "a442a64cc9b14325b5cf29245e4fca8a",
@@ -7,16 +15,16 @@
   "questions": {
     "sort": {
       "all-equal": "unresolved",
-      "comparisons": "unresolved",
-      "key-range": "unresolved",
+      "comparisons": "verified",
+      "key-range": "verified",
       "lower-bound": "unresolved",
-      "ordering": "unresolved",
+      "ordering": "verified",
       "payload": "unresolved",
-      "permutation": "unresolved",
+      "permutation": "verified",
       "randomness": "unresolved",
       "recursion": "unresolved",
-      "stability": "unresolved",
-      "workspace": "unresolved"
+      "stability": "verified",
+      "workspace": "verified"
     }
   },
   "reason": "Contrast required for P5 under AI-1."

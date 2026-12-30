@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "f25771f277120629b0043c240f7d7c0696894dd89ed815cb503ef1bc54e9d0ea",
+  "dimension": "workspace",
+  "rationale": "The procedure allocates exactly k integer cells for its frequency and prefix counter array. Counter workspace only. Excludes the N-cell result, input, scalar variables and proof instrumentation."
+}
