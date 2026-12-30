@@ -1,0 +1,100 @@
+{
+  "disposition": "included",
+  "family": "P1",
+  "id": "a01a1517d216ce0f7f1b64acbbe138d0",
+  "label": "Bounded circular buffer",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P1 with research/omissions.md",
+  "questions": {
+    "index": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "insert": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "pop-back": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "pop-front": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "push-back": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "push-front": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "remove": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "resize": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    },
+    "traverse": {
+      "allocation": "unresolved",
+      "capacity": "unresolved",
+      "failure": "unresolved",
+      "position": "unresolved",
+      "predecessor": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "zero-capacity": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P1 under AI-1."
+}

@@ -1,0 +1,31 @@
+{
+  "disposition": "included",
+  "family": "P1",
+  "id": "afe2ad71f93625bffc2e2d5f8cf36ed3",
+  "label": "Doubling array stack",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P1 with research/omissions.md",
+  "questions": {
+    "peek": {
+      "allocation": "unresolved",
+      "overflow": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "underflow": "unresolved"
+    },
+    "pop": {
+      "allocation": "unresolved",
+      "overflow": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "underflow": "unresolved"
+    },
+    "push": {
+      "allocation": "unresolved",
+      "overflow": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "underflow": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P1 under AI-1."
+}

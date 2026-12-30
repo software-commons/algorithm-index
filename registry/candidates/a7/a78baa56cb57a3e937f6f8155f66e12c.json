@@ -1,0 +1,13 @@
+{
+  "disposition": "excluded",
+  "family": "P3",
+  "id": "a78baa56cb57a3e937f6f8155f66e12c",
+  "label": "Graveyard hashing",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P3 with research/omissions.md",
+  "questions": {
+    "scope": {
+      "eligibility": "outside"
+    }
+  },
+  "reason": "Specialized tombstone scheduling and external memory lie outside the requested base probe models."
+}

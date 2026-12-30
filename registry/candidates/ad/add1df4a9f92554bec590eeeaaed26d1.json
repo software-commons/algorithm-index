@@ -1,0 +1,82 @@
+{
+  "disposition": "included",
+  "family": "P3",
+  "id": "add1df4a9f92554bec590eeeaaed26d1",
+  "label": "Separate chaining",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P3 with research/omissions.md",
+  "questions": {
+    "delete": {
+      "cleanup": "unresolved",
+      "collisions": "unresolved",
+      "distribution": "unresolved",
+      "exhaustion": "unresolved",
+      "expectation": "unresolved",
+      "load": "unresolved",
+      "map": "unresolved",
+      "occupancy": "unresolved",
+      "resize": "unresolved",
+      "set": "unresolved"
+    },
+    "insert": {
+      "cleanup": "unresolved",
+      "collisions": "unresolved",
+      "distribution": "unresolved",
+      "exhaustion": "unresolved",
+      "expectation": "unresolved",
+      "load": "unresolved",
+      "map": "unresolved",
+      "occupancy": "unresolved",
+      "resize": "unresolved",
+      "set": "unresolved"
+    },
+    "lookup-hit": {
+      "cleanup": "unresolved",
+      "collisions": "unresolved",
+      "distribution": "unresolved",
+      "exhaustion": "unresolved",
+      "expectation": "unresolved",
+      "load": "unresolved",
+      "map": "unresolved",
+      "occupancy": "unresolved",
+      "resize": "unresolved",
+      "set": "unresolved"
+    },
+    "lookup-miss": {
+      "cleanup": "unresolved",
+      "collisions": "unresolved",
+      "distribution": "unresolved",
+      "exhaustion": "unresolved",
+      "expectation": "unresolved",
+      "load": "unresolved",
+      "map": "unresolved",
+      "occupancy": "unresolved",
+      "resize": "unresolved",
+      "set": "unresolved"
+    },
+    "rebuild": {
+      "cleanup": "unresolved",
+      "collisions": "unresolved",
+      "distribution": "unresolved",
+      "exhaustion": "unresolved",
+      "expectation": "unresolved",
+      "load": "unresolved",
+      "map": "unresolved",
+      "occupancy": "unresolved",
+      "resize": "unresolved",
+      "set": "unresolved"
+    },
+    "upsert": {
+      "cleanup": "unresolved",
+      "collisions": "unresolved",
+      "distribution": "unresolved",
+      "exhaustion": "unresolved",
+      "expectation": "unresolved",
+      "load": "unresolved",
+      "map": "unresolved",
+      "occupancy": "unresolved",
+      "resize": "unresolved",
+      "set": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P3 under AI-1."
+}

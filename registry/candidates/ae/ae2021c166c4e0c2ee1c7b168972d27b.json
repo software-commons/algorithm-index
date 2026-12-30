@@ -1,0 +1,31 @@
+{
+  "disposition": "included",
+  "family": "P1",
+  "id": "ae2021c166c4e0c2ee1c7b168972d27b",
+  "label": "Linked stack",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P1 with research/omissions.md",
+  "questions": {
+    "peek": {
+      "allocation": "unresolved",
+      "overflow": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "underflow": "unresolved"
+    },
+    "pop": {
+      "allocation": "unresolved",
+      "overflow": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "underflow": "unresolved"
+    },
+    "push": {
+      "allocation": "unresolved",
+      "overflow": "unresolved",
+      "sequence-cost": "unresolved",
+      "spare-space": "unresolved",
+      "underflow": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P1 under AI-1."
+}

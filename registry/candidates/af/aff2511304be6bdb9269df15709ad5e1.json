@@ -1,0 +1,22 @@
+{
+  "disposition": "included",
+  "family": "P6",
+  "id": "aff2511304be6bdb9269df15709ad5e1",
+  "label": "Undirected adjacency lists",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P6 with research/omissions.md",
+  "questions": {
+    "build": {
+      "direction": "unresolved",
+      "loops": "unresolved",
+      "parallel-edges": "unresolved",
+      "space": "unresolved"
+    },
+    "enumerate-neighbors": {
+      "direction": "unresolved",
+      "loops": "unresolved",
+      "parallel-edges": "unresolved",
+      "space": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P6 under AI-1."
+}

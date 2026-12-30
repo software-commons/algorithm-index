@@ -1,0 +1,23 @@
+{
+  "disposition": "included",
+  "family": "P5",
+  "id": "a442a64cc9b14325b5cf29245e4fca8a",
+  "label": "Stable prefix counting reverse scatter",
+  "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P5 with research/omissions.md",
+  "questions": {
+    "sort": {
+      "all-equal": "unresolved",
+      "comparisons": "unresolved",
+      "key-range": "unresolved",
+      "lower-bound": "unresolved",
+      "ordering": "unresolved",
+      "payload": "unresolved",
+      "permutation": "unresolved",
+      "randomness": "unresolved",
+      "recursion": "unresolved",
+      "stability": "unresolved",
+      "workspace": "unresolved"
+    }
+  },
+  "reason": "Contrast required for P5 under AI-1."
+}
