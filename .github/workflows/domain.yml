@@ -30,3 +30,17 @@ jobs:
           python -m pip install --disable-pip-version-check -r .policy/tools/sces/requirements.txt
           python -B -m tools.check_research .policy
           python -B -m tools.test_research .policy
+      - name: Check out Commons Engine 1.1.1
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/commons-engine
+          ref: a86b40ced8a6c064b47033a14bcfcbd16f16a35f
+          path: .reader
+          persist-credentials: false
+      - name: Exercise the offline research kit
+        env:
+          PYTHONPATH: .reader
+        run: |
+          python -B -m tools.test_offline
+          python -B -m tools.kit .policy "$RUNNER_TEMP/algorithm-index.zip"
+          python -B -m tools.replay "$RUNNER_TEMP/algorithm-index.zip"
