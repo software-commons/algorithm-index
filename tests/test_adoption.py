@@ -10,6 +10,9 @@ DIGEST = "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce"
 STANDARD = "6f4a00c43d0fa31469294469ce9df0bf785f534f"
 
 
+CATEGORIES = {"normative", "documented", "reported", "descriptive", "derived"}
+
+
 def check_predicates(predicates):
     for key in ("identity", "relation", "operation-contract", "invariant",
                 "property", "resource-bound"):
@@ -21,7 +24,7 @@ def check_predicates(predicates):
             required.update({"model", "resource", "regime", "quantifier"})
         if (not required.issubset(rule["scope_dimensions"])
                 or rule["targeted_review"] is not True
-                or set(rule["categories"]) != {"normative", "documented"}):
+                or set(rule["categories"]) != CATEGORIES):
             raise ValueError(key)
 
 
@@ -42,7 +45,7 @@ class Adoption(unittest.TestCase):
     def test_scope(self):
         rules = self.data["predicates"]
         check_predicates(rules)
-        for field, value in [("targeted_review", False), ("categories", ["observed"]),
+        for field, value in [("targeted_review", False), ("categories", sorted(CATEGORIES | {"observed"})),
                              ("scope_dimensions", ["subject", "variant", "operation"])]:
             changed = copy.deepcopy(rules)
             changed["resource-bound"][field] = value
