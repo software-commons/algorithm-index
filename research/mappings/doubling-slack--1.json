@@ -1,0 +1,1 @@
+{"claim_sha256":"6ca6639d9407c46b6f30b415af0d43fc823ed67a9cca9856afedb25a34188394","dimension":"spare-space","rationale":"Bounds occupancy including the full state. The inequality allows zero spare slots."}

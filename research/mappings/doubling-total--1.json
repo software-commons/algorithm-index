@@ -1,0 +1,1 @@
+{"claim_sha256":"72179f6980b7a6792f03a8bfcea025709a5c7ff101c567c02d0548bfb2caf125","dimension":"sequence-cost","rationale":"Gives a deterministic total bound from the initial state. Three is an amortized upper charge per append."}
