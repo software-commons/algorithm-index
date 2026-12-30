@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "16357543d65b5f7fc52646db438d565850a623b8a87dad0f131bd0f32848149a",
+  "dimension": "ordering",
+  "rationale": "The high-level proof reports nondecreasing output for the integer counting procedure. Only comparisons of valid neighbors are asserted. The printed generic contract tests i+1 even for i=N-1."
+}

@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "193f964bd2e743f163cf713b5479d450d8ba82fae42d8574276c9b69463d42ba",
+  "dimension": "stability",
+  "rationale": "The authors report that equal integer occurrences retain input order in the reverse scatter. Stability concerns origins at valid output positions. The printed adjacent-index tests can overrun at the last position. The claim uses the explanation and position argument, without endorsing the literal JML."
+}
