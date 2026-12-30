@@ -44,6 +44,13 @@ claim links. It can be empty for primary-source claims. Discovery lists
 the exact argument types. Invalid requests exit 1, usage errors 2 and
 unsupported operations 3. Diagnostics use stderr.
 
+The adapter refuses to attach claim details when lookup evidence is
+withdrawn, refuted, unknown, conflicting, insufficient or inapplicable.
+This applies to direct lookup, comparison and filter matches, including
+matches whose conditions are unavailable. Empty optional fields alone
+can leave the engine status unresolved while a supported claim remains
+inspectable. Inspect the evidence trace to distinguish these cases.
+
 Open research.zip separately for the data-only interface. knowledge.json
 flattens scalar values to text and uses null for unfilled fields.
 sces/records retains typed values, proof scope, review revisions and

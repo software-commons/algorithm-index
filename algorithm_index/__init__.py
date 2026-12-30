@@ -30,7 +30,11 @@ def record(files, kind, token):
 def inspect_claim(engine, files, key):
     answer = engine.run("lookup", id=key)
     row = answer["value"]
-    if not row or answer["status"] == "conflicting":
+    # A lookup can expose the archived row when evidence is no longer usable.
+    # Null optional fields also yield an unresolved lookup, so inspect its basis.
+    unavailable = any(item["status"] not in {"supported", "provisional", "policy"}
+                      for part in answer["trace"] for item in part["evidence"].values())
+    if not row or unavailable or answer["status"] == "conflicting":
         raise DataError("unavailable or conflicting claim")
     claim = record(files, "claim", row["id"])
     mapping = parse(files[f"research/mappings/{row['id']}.json"])

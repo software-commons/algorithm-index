@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from commons_engine import DataError, encode, parse
+from commons_engine import DataError, Engine, encode, parse, read_package
 
 from algorithm_index import open_index, query
 from tools.projection import project
@@ -67,6 +67,34 @@ class Offline(unittest.TestCase):
         with self.assertRaisesRegex(DataError, "incompatible model"):
             self.ask("compare", left="lb-index-comparisons", right="lb-forward-comparisons")
         self.assertIn("lb-index-partition--1", self.ask("search", query="LOWER BOUND")["result"]["value"])
+
+    def test_unavailable_evidence_never_restores_claim_details(self):
+        key = "lb-index-comparisons--1"
+        doc = read_package(self.path)
+        for state in ("withdrawn", "refuted", "unknown", "conflicting", "insufficient", "inapplicable"):
+            doc["evidence"][key]["status"] = state
+            reader = Engine(doc)
+            for operation, inputs in (("lookup", {"id": key}),
+                                      ("compare", {"left": key, "right": key})):
+                with self.subTest(state=state, operation=operation), self.assertRaisesRegex(
+                        DataError, "unavailable or conflicting claim"):
+                    query(reader, self.files, dict(operation=operation, inputs=inputs))
+            # A supported claim with inapplicable optional fields remains inspectable.
+            answer = query(reader, self.files, dict(operation="lookup", inputs={"id": "lb-index-partition"}))
+            self.assertEqual(answer["result"]["status"], "unresolved")
+            self.assertEqual(answer["details"][0]["claim"]["id"], "lb-index-partition")
+
+    def test_unavailable_condition_blocks_scope_only_match(self):
+        doc = read_package(self.path)
+        row = next(row for row in doc["records"] if row["id"] == "lb-index-comparisons--1")
+        doc["evidence"]["fixture"] = dict(status="withdrawn", locator="fixture", revision="1")
+        row["facts"]["conditions"]["evidence"] = ["fixture"]
+        args = dict(operation="search", resource="comparisons", model="random-access",
+                    quantifier="worst-case", regime="single-search")
+        reader = Engine(doc)
+        self.assertIn(row["id"], reader.run("guarantees", **args)["value"]["matched"])
+        with self.assertRaisesRegex(DataError, "unavailable or conflicting claim"):
+            query(reader, self.files, dict(operation="guarantees", inputs=args))
 
     def test_invalid(self):
         self.cli(b'{"operation":"missing","inputs":{}}', 3)
