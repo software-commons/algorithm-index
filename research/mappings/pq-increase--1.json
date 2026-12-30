@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "00c49de7fdc8f011946b12e5d19349e43845029281c5329a1b03a3e7a0a0d9fd",
+  "dimension": "inverse-updates",
+  "rationale": "The reviewed increase path updates both inverse positions per exchange. This answers only which inverse entries are maintained. It cannot establish a cost or priority-only selection."
+}

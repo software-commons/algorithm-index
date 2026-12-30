@@ -26,3 +26,11 @@ class Inventory(unittest.TestCase):
         row["bindings"].clear()
         with self.assertRaisesRegex(ValueError, "claim reference"):
             inspect(ROOT, row, path)
+
+    def test_inverse_updates_do_not_prove_priority_lookup(self):
+        path = Path("ad/ad911155dcbcbe8773edb90c8b99871a.json")
+        row = read(ROOT / "registry/candidates" / path)
+        row["questions"]["increase"]["priority-only"] = "verified"
+        row["bindings"]["increase/priority-only"] = "pq-increase--1"
+        with self.assertRaisesRegex(ValueError, "question scope"):
+            inspect(ROOT, row, path)

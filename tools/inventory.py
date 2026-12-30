@@ -27,7 +27,7 @@ def encode(document):
     return (json.dumps(document, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
-def check_binding(root, row, operation, ref):
+def check_binding(root, row, operation, dimension, ref):
     if not re.fullmatch(r"[a-z][a-z0-9-]*--[1-9][0-9]*", ref):
         raise ValueError("invalid claim reference")
     records = root / "sces/records"
@@ -35,6 +35,12 @@ def check_binding(root, row, operation, ref):
     if (claim["subject"] != row["id"] or claim["scope"].get("operation") != operation
             or ref != f"{claim['id']}--{claim['revision']}"):
         raise ValueError("binding scope")
+    # The same operation can have many independent research questions.
+    mapping = read(root / "research/mappings" / (ref + ".json"))
+    digest = hashlib.sha256((records / "claim" / (ref + ".json")).read_bytes()).hexdigest()
+    if (mapping["claim_sha256"] != digest or mapping["dimension"] != dimension
+            or not mapping["rationale"].strip()):
+        raise ValueError("question scope")
     target = {k: claim[k] for k in ("kind", "id", "revision")}
     history = [d for d in map(read, (records / "disposition").glob("*.json"))
                if d["target"] == target]
@@ -65,7 +71,7 @@ def inspect(root, row, path):
             key = f"{op}/{name}"
             if state == "verified":
                 verified.add(key)
-                check_binding(root, row, op, row.get("bindings", {}).get(key, ""))
+                check_binding(root, row, op, name, row.get("bindings", {}).get(key, ""))
             if state in {"outside", "inapplicable"} and row["disposition"] == "included":
                 if not row.get("reasons", {}).get(key, "").strip():
                     raise ValueError("missing exclusion rationale")

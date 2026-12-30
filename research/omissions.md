@@ -50,3 +50,13 @@ Two inverse-update checks have reviewed descriptive bindings. The other
 The six excluded leads remain inspectable and do not contribute to depth.
 This counts investigation obligations. It makes no completeness or
 qualification claim. Candidate IDs are opaque and reserved through promotion.
+
+### Correction during inventory review
+
+At 0fa10df an in-memory substitution of pq-increase--1 for the
+priority-only question falsely raised the verified count to three. The
+operation and subject matched but the dimension was unchecked. Every
+multi-question operation was exposed. A reviewed mapping in research/mappings/
+now binds the exact claim digest and dimension with rationale. The regression
+in tests/test_inventory.py rejects that substitution. No frozen count changed.
+Review each mapping alongside its source claim before accepting a new binding.
