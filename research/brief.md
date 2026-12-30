@@ -47,8 +47,9 @@ publisher corrections and subsequent citations by variant and operation.
 Check original papers against definitions and corrected proofs. Search for
 exceptions, alternative tie policies and incompatible cost models. Reconcile
 duplicate leads by origin, track inaccessible sources and keep disputed leads.
-Use documented claims for scoped analyses and normative claims only for
-governing definitions. No peer imports. Derivations require qualified premises.
+Use reported claims for results of primary studies, documented claims for
+official documentation, descriptive claims for exact formal descriptions
+and normative claims only for governing definitions. No peer imports. Derivations require qualified premises.
 
 Record actual inspection events with execution, model, UTC interval, exact
 revision, issuer, locator, digest, authority, lineage, rights and exceptions.

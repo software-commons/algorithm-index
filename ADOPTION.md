@@ -50,3 +50,14 @@ add the pinned knowledge caller with the exact report digest, require its observ
 check and replace the bootstrap exclusion with verification of the active product.
 Retain earlier readers and selections for historical replay. No qualification,
 license, live trust decision or release follows from adoption.
+
+### AI-1 category decision
+
+The SCES validator restricts documented claims to official documentation.
+Use reported for a primary study's stated result, descriptive for a directly
+inspected description within the source's authority and derived for a named
+inference over qualified premises. A textbook survey alone cannot establish a
+formal guarantee. Keep normative for governing definitions. Each predicate
+may involve these distinctions, including identity and relation mappings.
+Preserve the original pin, review requirement and dimensions. There are no
+existing claims to migrate. See [the research plan](research/brief.md).

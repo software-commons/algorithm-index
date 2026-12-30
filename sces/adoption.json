@@ -11,7 +11,10 @@
       ],
       "categories": [
         "documented",
-        "normative"
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
       ],
       "targeted_review": true
     },
@@ -23,7 +26,10 @@
       ],
       "categories": [
         "documented",
-        "normative"
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
       ],
       "targeted_review": true
     },
@@ -35,7 +41,10 @@
       ],
       "categories": [
         "documented",
-        "normative"
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
       ],
       "targeted_review": true
     },
@@ -51,7 +60,10 @@
       ],
       "categories": [
         "documented",
-        "normative"
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
       ],
       "targeted_review": true
     },
@@ -63,7 +75,10 @@
       ],
       "categories": [
         "documented",
-        "normative"
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
       ],
       "targeted_review": true
     },
@@ -74,7 +89,10 @@
       ],
       "categories": [
         "documented",
-        "normative"
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
       ],
       "targeted_review": true
     }
