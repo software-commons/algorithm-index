@@ -34,6 +34,26 @@ class Offline(unittest.TestCase):
         self.assertEqual(process.returncode, status, process.stderr)
         return parse(process.stderr if status else process.stdout)
 
+    def test_single_digest_and_repeatable_source_removal(self):
+        command = [sys.executable, "-B", "-m", "algorithm_index", self.path, "-"]
+        pin = self.engine.identity["sha256"]
+        request = encode(dict(operation="search", inputs=dict(query="p6-ms")))
+        for options in (["--digest", "0" * 64, "--digest=" + pin],
+                        ["--digest=" + pin, "--digest", pin], ["--dig", pin],
+                        ["--help=private-example"], ["--dig=private-example"], ["--dig", "private-example"]):
+            with self.subTest(options=options):
+                result = subprocess.run(command + options, input=request, capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(b"usage:", result.stderr)
+                self.assertNotIn(b"private-example", result.stderr)
+        sources = ["p6-queue--1", "p6-ms-d--1"]
+        result = subprocess.run(command + ["--digest=" + pin, "--without-source", sources[0],
+                                           "--without-source", sources[1]],
+                                input=request, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(parse(result.stdout), self.scenario(sources, "search", query="p6-ms"))
+
     def test_deterministic_and_integrity(self):
         self.assertEqual(project(), self.path.read_bytes())
         with self.assertRaises(DataError):
