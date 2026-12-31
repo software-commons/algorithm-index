@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo
 import commons_engine
 
 from tools.check_research import check
-from tools.inventory import ROOT, read
+from tools.inventory import KIT_TERMS, ROOT, read
 from tools.projection import project
 
 
@@ -27,7 +27,7 @@ def build(policy):
     if commons_engine.VERSION != "1.1.1":
         raise ValueError("unexpected reader version")
     check(policy)
-    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py", "OFFLINE.md"):
+    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py", "OFFLINE.md", *KIT_TERMS):
         entries[name] = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
     entries["research.zip"] = project()
     entries["SHA256SUMS"] = "".join(f"{checksum(data)}  {name}\n"

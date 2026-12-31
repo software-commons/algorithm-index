@@ -11,6 +11,11 @@ Use Python 3.12 or later. No dependencies, registry or internet access are
 needed. Keep the archive from a trusted source. Its checksums detect local
 changes but do not authenticate its publisher.
 
+Keep [LICENSE](LICENSE), [LICENSE-DATA](LICENSE-DATA) and [NOTICE](NOTICE)
+with the executable and examples. They describe the terms and credit for
+authorized original material. External sources retain their own terms.
+This internal kit still requires separate distribution review.
+
 ```sh
 python -I -S traces.pyz operations
 python -I -S traces.pyz run requests/01-duplicate.json

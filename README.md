@@ -36,8 +36,12 @@ python -B -m tools.kit ../policy ../research-kit.zip
 python -B -m tools.replay ../research-kit.zip
 ```
 
-The kit builder checks the engine inventory and bundles the unmodified
-reader with its license and notices. Only use a trusted code checkout.
+Both the research kit and the [trace workbench](TRACE_LAB.md) include
+the project licenses and notice. The research kit also includes the
+unmodified reader with its own license and notice. The checkout replay
+uses the same pinned development environment as the builder. It rebuilds
+the inner research archive and checks the kit against local inputs.
+Use each historical kit with its original checkout. Only use trusted code.
 Keep restricted source bytes outside the kit. Source records state terms
 and controlled reinspection routes. The data ZIP carries exact evidence
 and excludes executable reader files.

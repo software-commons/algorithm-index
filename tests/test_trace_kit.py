@@ -19,6 +19,15 @@ class LedgerTests(TestCase):
     def setUpClass(cls):
         cls.archive = assemble()
 
+    def test_trace_kit_preserves_project_terms(self):
+        with ZipFile(BytesIO(self.archive)) as kit:
+            root = Path(__file__).resolve().parents[1]
+            checks = kit.read("SHA256SUMS").decode().splitlines()
+            for name in ("LICENSE", "LICENSE-DATA", "NOTICE"):
+                expected = (root / name).read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(kit.read(name), expected)
+                self.assertIn(f"{sha256(expected).hexdigest()}  {name}", checks)
+
     def test_round_trip_every_case(self):
         self.assertEqual(assemble(), self.archive)
         with ZipFile(BytesIO(self.archive)) as z:

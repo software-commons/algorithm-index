@@ -8,19 +8,22 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from tools.inventory import ROOT, read
+from tools.inventory import KIT_TERMS, ROOT, read
+from tools.projection import project
 
 
 def replay(archive):
     expected = {name if "/" in name else "commons_engine/" + name: value
                 for name, value in read(ROOT / "tools/reader-files.json").items()}
-    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py", "OFFLINE.md"):
+    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py", "OFFLINE.md", *KIT_TERMS):
         expected[name] = sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     with TemporaryDirectory() as folder, ZipFile(archive) as kit:
         names = set(expected) | {"research.zip", "SHA256SUMS"}
         if set(kit.namelist()) != names or len(kit.namelist()) != len(names):
             raise ValueError("unexpected kit inventory")
-        expected["research.zip"] = sha256(kit.read("research.zip")).hexdigest()
+        # Rebuild from the trusted checkout. The submitted manifest and
+        # embedded research data can agree with one another and still drift.
+        expected["research.zip"] = sha256(project()).hexdigest()
         checks = "".join(f"{value}  {name}\n" for name, value in sorted(expected.items()))
         if kit.read("SHA256SUMS") != checks.encode():
             raise ValueError("incorrect kit checksums")

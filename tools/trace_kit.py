@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo
 
 from algorithm_lab import digest, encode, require
 from algorithm_lab.ledger import examples, inventory, resource, trace
-from tools.inventory import ROOT
+from tools.inventory import KIT_TERMS, ROOT
 
 
 def pack(data):
@@ -100,8 +100,9 @@ def cases():
 
 def assemble():
     graph = inventory()
-    files = {"traces.pyz": application(graph), "inventory.json": encode(graph),
-             "TRACE_LAB.md": (ROOT / "TRACE_LAB.md").read_bytes().replace(b"\r\n", b"\n")}
+    files = {"traces.pyz": application(graph), "inventory.json": encode(graph)}
+    for name in ("TRACE_LAB.md", *KIT_TERMS):
+        files[name] = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
     for name in ("linear", "bounds", "graph", "revisions"):
         files["algorithm_lab/" + name + ".md"] = resource(name + ".md")
     ledger = []
