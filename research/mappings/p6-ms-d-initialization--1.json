@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "1b7cd354f7dfb728b6f11c9c20f41ee5dcfd81ac35b16af89c4aa7451646a2ab",
+  "dimension": "initialization",
+  "rationale": "The sentinel distinguishes initial distances from the zeros assigned during seeding. This does not interpret arbitrary predecessor cells."
+}

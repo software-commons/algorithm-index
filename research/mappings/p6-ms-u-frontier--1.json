@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "cccac2ca95428068d9e5a4810e698c3adff7638f898992c8397be76fa0196335",
+  "dimension": "frontier",
+  "rationale": "The processing order describes frontier admission for scanned neighbors. It does not imply a peak queue size or a cost model."
+}

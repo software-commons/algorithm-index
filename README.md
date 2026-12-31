@@ -18,6 +18,13 @@ The [array study](research/arrays.md) separates a single growth step from
 a prefix of appends. The [sorting study](research/sorting.md) tracks equal
 origins and distinguishes counter cells from other storage.
 
+## Do repeated starts enter the queue twice?
+
+The [breadth-first study](research/breadth-first.md) compares directed
+and undirected adjacency lists at an exact author revision. Inspect root
+selection, initial distances, neighbor scheduling and edge direction.
+Recheck those conditions before comparing traces or other editions.
+
 ## Build a development kit
 
 Use separate clean exports of [the pinned policy](https://github.com/software-commons/.github/tree/ab26f278422772f2d9e5d4dd016407d14372a710)

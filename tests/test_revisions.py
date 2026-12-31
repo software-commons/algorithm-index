@@ -71,8 +71,8 @@ class ImpactTests(TestCase):
 
     def test_real_inventory_replay_without_qualification(self):
         data = snapshot()
-        self.assertEqual(len(data["questions"]), 26)
-        self.assertEqual(len(data["nodes"]), 32)
+        self.assertEqual(len(data["questions"]), 34)
+        self.assertEqual(len(data["nodes"]), 45)
         key = "source/key-count--1"
         revised = dict(event(key, "revised"), successor="source/key-count--2", sha256="b" * 64)
         old = request(data, [revised], T0)
@@ -81,11 +81,34 @@ class ImpactTests(TestCase):
         result = impact(request(data, [revised]))
         self.assertEqual(len(result["withheld"]), 6)
         self.assertTrue(all(answer.startswith("claim/count-reverse-") for answer in result["withheld"].values()))
-        self.assertEqual(len(result["unchanged"]), 20)
+        self.assertEqual(len(result["unchanged"]), 28)
         self.assertIsNone(result["qualification"])
         single = impact(request(data, [event("claim/count-reverse-comparisons--1")]))
-        self.assertEqual(len(single["unchanged"]), 25)
+        self.assertEqual(len(single["unchanged"]), 33)
         self.assertEqual(historical, encode(impact(parse(encode(old)))))
+
+    def test_graph_scope_and_withdrawal(self):
+        data = snapshot()
+        groups = {}
+        for direction in ("d", "u"):
+            groups[direction] = {
+                f"claim/p6-ms-{direction}-{name}--1"
+                for name in ("direction", "starts", "frontier", "initialization")
+            }
+        frontiers = {f"claim/p6-ms-{v}-frontier--1" for v in ("d", "u")}
+        sources = {"p6-ms-d": groups["d"], "p6-digraph": groups["d"],
+                   "p6-ms-u": groups["u"], "p6-graph": groups["u"], "p6-queue": frontiers}
+        original = set(data["questions"].values()) - groups["d"] - groups["u"]
+        self.assertEqual(len(original), 26)
+        for bits in range(1, 1 << len(sources)):
+            selected = [s for i, s in enumerate(sources) if bits & (1 << i)]
+            expected = set().union(*(sources[s] for s in selected))
+            events = [event("source/" + s + "--1") for s in selected]
+            result = impact(request(data, events))
+            self.assertEqual(set(result["withheld"].values()), expected)
+            self.assertEqual(set(result["unchanged"].values()), set(data["questions"].values()) - expected)
+            self.assertTrue(original <= set(result["unchanged"].values()))
+            self.assertIsNone(result["qualification"])
 
     def test_both_diamond_arms_and_multiple_causes(self):
         events = [event(ROOT, "disputed"), event(ROOT)]

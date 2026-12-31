@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "c8ad4a34cea9ada98548c9541d677de6188fde37ba97c07ee795a3a4991e0567",
+  "dimension": "starts",
+  "rationale": "This locates the treatment of repeats and when traversal begins relative to the supplied start sequence."
+}

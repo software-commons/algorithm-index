@@ -1,4 +1,10 @@
 {
+  "bindings": {
+    "traverse/direction": "p6-ms-u-direction--1",
+    "traverse/frontier": "p6-ms-u-frontier--1",
+    "traverse/initialization": "p6-ms-u-initialization--1",
+    "traverse/starts": "p6-ms-u-starts--1"
+  },
   "disposition": "included",
   "family": "P6",
   "id": "a301763ff6babd9b4fddf0f58c49db06",
@@ -8,12 +14,12 @@
     "traverse": {
       "all-components": "unresolved",
       "cycles": "unresolved",
-      "direction": "unresolved",
+      "direction": "verified",
       "forest": "unresolved",
-      "frontier": "unresolved",
-      "initialization": "unresolved",
+      "frontier": "verified",
+      "initialization": "verified",
       "reachability": "unresolved",
-      "starts": "unresolved",
+      "starts": "verified",
       "storage": "unresolved",
       "visits": "unresolved"
     }
