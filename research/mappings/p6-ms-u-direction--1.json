@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "de5584707674c36ee3cf3d8ef7ce83733fda127516694227dad8972fe1b88425",
+  "dimension": "direction",
+  "rationale": "The adjacency accessor reads the list stored at the expanded vertex. Both endpoint insertions matter even when their indices coincide."
+}

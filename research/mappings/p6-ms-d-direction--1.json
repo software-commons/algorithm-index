@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "f2b8089b4d13e036dd4df94514a8a55a5ba6f4993ac20265c3a8dc04809cb81e",
+  "dimension": "direction",
+  "rationale": "The adjacency accessor reads the list stored at the expanded vertex. The incoming degree counter is separate."
+}
