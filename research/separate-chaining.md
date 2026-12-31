@@ -46,8 +46,8 @@ discovery digest before replaying these commands.
 
 ```sh
 python -B -m algorithm_index research.zip '{"operation":"lookup","inputs":{"id":"p3-chain-upsert-resize"}}'
-python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"rebuild","dimension":"map"}}' --digest 656213f8eb5c28f8efd9a8026527d688421e6b1b86776a543bd44c06377dd4ed --without-source p6-queue--1
-python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"rebuild","dimension":"map"}}' --digest 656213f8eb5c28f8efd9a8026527d688421e6b1b86776a543bd44c06377dd4ed --without-source p6-queue--2
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"rebuild","dimension":"map"}}' --digest 3cd5eebfec33fc056a11be6540b9cf3a15b979ceff22969007fb49e94a72a108 --without-source p6-queue--1
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"rebuild","dimension":"map"}}' --digest 3cd5eebfec33fc056a11be6540b9cf3a15b979ceff22969007fb49e94a72a108 --without-source p6-queue--2
 ```
 
 The first command retrieves the replacement rule. In the second, losing

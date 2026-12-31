@@ -4,6 +4,23 @@ Inspect abstract operations, their assumptions and the evidence for each
 guarantee. The [offline research kit](OFFLINE.md) is under development.
 There is no active selection, qualified release or live trust.
 
+## Is the last gap a valid index?
+
+For a list of length five, try position five. In the studied revision,
+insertion appends there. A read or an indexed removal at the same
+position fails. Try position two with equal elements on different
+nodes to see why the chosen node matters.
+
+[Follow the three branches](research/linked-sequence.md) in the
+original research proposal. The
+[separate review](sces/artifacts/p1-dll/independent-first.json) and
+[ten question bindings](registry/candidates/a1/a1b5d022034864c4d46d5692ed3af92b.json)
+cover the OpenJDK jdk-21+35 base implementation under the specified
+conditions. The predecessor question concerns cursor direction and
+link updates. At an endpoint the cursor can take zero steps.
+Construction counts refer to source instructions. The other 62
+questions for this subject remain unresolved.
+
 ## What does a search cost?
 
 A [lower-bound search](research/lower-bound.md) can have logarithmic

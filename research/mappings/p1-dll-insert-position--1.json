@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "e7cc109512b26e251080a77deafca1fcdd5c668d158207b553df365e621c42f0",
+  "dimension": "position",
+  "rationale": "The equality branch distinguishes the gap at the end from a gap before an existing successor."
+}

@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "1fd3578dab5889809622d2603adab559b2b87bacc5b58c3f228abc5e81b5473a",
+  "dimension": "position",
+  "rationale": "The index selects the node whose stored reference is returned. Duplicate values do not turn this into a value search."
+}

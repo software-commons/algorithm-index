@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "c39c1de7be90ea0c9e34e2e4eda48b9c4b9a4100a12c093a8d7398fa015e95e2",
+  "dimension": "failure",
+  "rationale": "The position guard specifies rejection outside the range of valid insertion gaps."
+}

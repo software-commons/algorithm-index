@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "6f88081e4de6e2d8c5fae52839bb78c0f6d73b62b1200509495e957f840ed867",
+  "dimension": "predecessor",
+  "rationale": "The unlink helper obtains the predecessor from the already located target and reconnects both sides, including endpoint changes."
+}
