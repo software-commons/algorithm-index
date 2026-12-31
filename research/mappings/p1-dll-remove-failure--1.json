@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "43e4846b63014c2cb5f6cc86608666623edfff75f59709439beaf0245fe43d98",
+  "dimension": "failure",
+  "rationale": "The element guard identifies exactly which integer positions fail before a node is selected or unlinked."
+}

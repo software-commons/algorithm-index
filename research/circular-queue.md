@@ -46,8 +46,8 @@ First check that discovery prints the digest shown for this exact kit.
 ```sh
 python -B -m algorithm_index research.zip '{"operation":"lookup","inputs":{"id":"p1-ring-enqueue-wraparound"}}'
 python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"dequeue","dimension":"copy"}}'
-python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"dequeue","dimension":"copy"}}' --digest 656213f8eb5c28f8efd9a8026527d688421e6b1b86776a543bd44c06377dd4ed --without-source p1-ring--1
-python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"dequeue","dimension":"copy"}}' --digest 656213f8eb5c28f8efd9a8026527d688421e6b1b86776a543bd44c06377dd4ed --without-source p6-queue--1
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"dequeue","dimension":"copy"}}' --digest 3cd5eebfec33fc056a11be6540b9cf3a15b979ceff22969007fb49e94a72a108 --without-source p1-ring--1
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"dequeue","dimension":"copy"}}' --digest 3cd5eebfec33fc056a11be6540b9cf3a15b979ceff22969007fb49e94a72a108 --without-source p6-queue--1
 ```
 
 Losing the circular listing affects ten answers. The filter lists the

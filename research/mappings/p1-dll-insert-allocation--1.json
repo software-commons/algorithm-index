@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "a83e25b03a855b7e4e0e5b1dc0bae46411e0044e2ff3434742ce8fe8c4fd6f10",
+  "dimension": "allocation",
+  "rationale": "The two branches place fresh node construction relative to changing a live link. This covers source-level construction only."
+}

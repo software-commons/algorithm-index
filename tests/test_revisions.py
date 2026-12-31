@@ -71,8 +71,8 @@ class ImpactTests(TestCase):
 
     def test_real_inventory_replay_without_qualification(self):
         data = snapshot()
-        self.assertEqual(len(data["questions"]), 63)
-        self.assertEqual(len(data["nodes"]), 78)
+        self.assertEqual(len(data["questions"]), 73)
+        self.assertEqual(len(data["nodes"]), 89)
         key = "source/key-count--1"
         revised = dict(event(key, "revised"), successor="source/key-count--2", sha256="b" * 64)
         old = request(data, [revised], T0)
@@ -81,11 +81,33 @@ class ImpactTests(TestCase):
         result = impact(request(data, [revised]))
         self.assertEqual(len(result["withheld"]), 6)
         self.assertTrue(all(answer.startswith("claim/count-reverse-") for answer in result["withheld"].values()))
-        self.assertEqual(len(result["unchanged"]), 57)
+        self.assertEqual(len(result["unchanged"]), 67)
         self.assertIsNone(result["qualification"])
         single = impact(request(data, [event("claim/count-reverse-comparisons--1")]))
-        self.assertEqual(len(single["unchanged"]), 62)
+        self.assertEqual(len(single["unchanged"]), 72)
         self.assertEqual(historical, encode(impact(parse(encode(old)))))
+
+    def test_linked_sequence_source_withholds_only_indexed_questions(self):
+        data = snapshot()
+        dimensions = {"position", "predecessor", "failure"}
+        expected = {
+            f"claim/p1-dll-{op}-{dim}--1"
+            for op in ("index", "insert", "remove") for dim in dimensions
+        } | {"claim/p1-dll-insert-allocation--1"}
+        removed = event("source/p1-dll--1")
+        result = impact(request(data, [removed]))
+        self.assertEqual(set(result["withheld"].values()), expected)
+        remaining = set(result["unchanged"].values())
+        self.assertEqual(len(remaining), 63)
+        self.assertEqual(remaining | expected, set(data["questions"].values()))
+        self.assertIsNone(result["qualification"])
+        ring = event("source/p1-ring--1")
+        both = impact(request(data, [removed, ring]))
+        only_ring = impact(request(data, [ring]))
+        self.assertEqual(set(both["withheld"].values()),
+                         expected | set(only_ring["withheld"].values()))
+        self.assertEqual(len(both["unchanged"]), 53)
+        self.assertEqual(impact(request(data, [ring, removed])), both)
 
     def test_ring_source_does_not_withdraw_the_traversal_queue(self):
         data = snapshot()
@@ -97,13 +119,13 @@ class ImpactTests(TestCase):
         ring = event("source/p1-ring--1")
         result = impact(request(data, [ring]))
         self.assertEqual(set(result["withheld"].values()), affected)
-        self.assertEqual(len(result["unchanged"]), 53)
+        self.assertEqual(len(result["unchanged"]), 63)
         self.assertIsNone(result["qualification"])
         frontiers = {f"claim/p6-ms-{v}-frontier--1" for v in ("d", "u")}
         self.assertTrue(frontiers <= set(result["unchanged"].values()))
         combined = impact(request(data, [ring, event("source/p6-queue--1")]))
         self.assertEqual(set(combined["withheld"].values()), affected | frontiers)
-        self.assertEqual(len(combined["unchanged"]), 51)
+        self.assertEqual(len(combined["unchanged"]), 61)
 
     def test_chain_and_traversal_have_distinct_queue_dependencies(self):
         data = snapshot()
@@ -135,7 +157,7 @@ class ImpactTests(TestCase):
         sources = {"p6-ms-d": groups["d"], "p6-digraph": groups["d"],
                    "p6-ms-u": groups["u"], "p6-graph": groups["u"], "p6-queue": frontiers}
         original = set(data["questions"].values()) - groups["d"] - groups["u"]
-        self.assertEqual(len(original), 55)
+        self.assertEqual(len(original), 65)
         for bits in range(1, 1 << len(sources)):
             selected = [s for i, s in enumerate(sources) if bits & (1 << i)]
             expected = set().union(*(sources[s] for s in selected))

@@ -1,4 +1,16 @@
 {
+  "bindings": {
+    "index/failure": "p1-dll-index-failure--1",
+    "index/position": "p1-dll-index-position--1",
+    "index/predecessor": "p1-dll-index-predecessor--1",
+    "insert/allocation": "p1-dll-insert-allocation--1",
+    "insert/failure": "p1-dll-insert-failure--1",
+    "insert/position": "p1-dll-insert-position--1",
+    "insert/predecessor": "p1-dll-insert-predecessor--1",
+    "remove/failure": "p1-dll-remove-failure--1",
+    "remove/position": "p1-dll-remove-position--1",
+    "remove/predecessor": "p1-dll-remove-predecessor--1"
+  },
   "disposition": "included",
   "family": "P1",
   "id": "a1b5d022034864c4d46d5692ed3af92b",
@@ -8,19 +20,19 @@
     "index": {
       "allocation": "unresolved",
       "capacity": "unresolved",
-      "failure": "unresolved",
-      "position": "unresolved",
-      "predecessor": "unresolved",
+      "failure": "verified",
+      "position": "verified",
+      "predecessor": "verified",
       "sequence-cost": "unresolved",
       "spare-space": "unresolved",
       "zero-capacity": "unresolved"
     },
     "insert": {
-      "allocation": "unresolved",
+      "allocation": "verified",
       "capacity": "unresolved",
-      "failure": "unresolved",
-      "position": "unresolved",
-      "predecessor": "unresolved",
+      "failure": "verified",
+      "position": "verified",
+      "predecessor": "verified",
       "sequence-cost": "unresolved",
       "spare-space": "unresolved",
       "zero-capacity": "unresolved"
@@ -68,9 +80,9 @@
     "remove": {
       "allocation": "unresolved",
       "capacity": "unresolved",
-      "failure": "unresolved",
-      "position": "unresolved",
-      "predecessor": "unresolved",
+      "failure": "verified",
+      "position": "verified",
+      "predecessor": "verified",
       "sequence-cost": "unresolved",
       "spare-space": "unresolved",
       "zero-capacity": "unresolved"

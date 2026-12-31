@@ -34,6 +34,29 @@ class Offline(unittest.TestCase):
         self.assertEqual(process.returncode, status, process.stderr)
         return parse(process.stderr if status else process.stdout)
 
+    def test_documented_withdrawals_pin_the_current_knowledge(self):
+        import shlex
+
+        root = Path(__file__).resolve().parents[1]
+        documents = ("OFFLINE.md", "research/circular-queue.md",
+                     "research/separate-chaining.md")
+        checked = 0
+        for name in documents:
+            for line in (root / name).read_text(encoding="utf-8").splitlines():
+                if not line.startswith("python -B -m algorithm_index research.zip ") or "--digest" not in line:
+                    continue
+                args = shlex.split(line)
+                with self.subTest(document=name, command=line):
+                    self.assertEqual(args[6], "--digest")
+                    self.assertEqual(args[7], self.engine.identity["sha256"])
+                    self.assertEqual(args[8], "--without-source")
+                    result = simulate(self.path, parse(args[5].encode()),
+                                      expected=args[7], without_sources=[args[9]])
+                    self.assertEqual(result["qualification"], "unqualified")
+                    self.assertEqual(result["replay"]["without_sources"], [args[9]])
+                    checked += 1
+        self.assertEqual(checked, 5)
+
     def test_single_digest_and_repeatable_source_removal(self):
         command = [sys.executable, "-B", "-m", "algorithm_index", self.path, "-"]
         pin = self.engine.identity["sha256"]

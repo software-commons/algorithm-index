@@ -58,6 +58,15 @@ the listing itself is lost, assess both roles. Their combined removal
 leaves 58 answers unchanged. A withdrawal for one use need not apply
 to the other. The circular queue uses a separate listing.
 
+## Indexed list snapshot
+
+Ten questions about reading, inserting and removing by position bring
+the total to 73 on 16 supporting source revisions. Withdrawing
+`p1-dll--1` leaves the earlier 63 questions intact. Withdrawing the
+circular queue source as well leaves 53. The two lists have independent
+source records. These counts apply to the snapshot with both sets of
+questions. Reopen earlier commits for earlier answers.
+
 ## Scope
 
 Replay operates on a graph of revisions, separate from runtime algorithm

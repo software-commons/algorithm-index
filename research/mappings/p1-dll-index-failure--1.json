@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "be44abc23bbc28ed19a61bba483c5e301a79a6b4810649159c798dbf5b1170af",
+  "dimension": "failure",
+  "rationale": "The element guard specifies which integer positions fail and when lookup is bypassed."
+}

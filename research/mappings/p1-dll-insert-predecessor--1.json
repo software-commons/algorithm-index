@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "056d740cf3d87a45265dfc30f8cac5b64fe525d76c1e95c00a87a70f4f11141b",
+  "dimension": "predecessor",
+  "rationale": "The tail and successor paths identify the source of the predecessor and the update when that predecessor is missing."
+}

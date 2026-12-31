@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "d813df27cfe394ee7caef2942df1a0cfabba768abb0e90e2f2154f37e8d42284",
+  "dimension": "predecessor",
+  "rationale": "The comparison selects a cursor direction. Starting at the last node requires zero predecessor hops when that node is already the target. No caller-supplied node handle is assumed."
+}

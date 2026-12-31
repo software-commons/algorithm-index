@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "96a4a481710aad3bd790c373a88e495f74fec51df6820ab8bf9bacbfe08c0085",
+  "dimension": "position",
+  "rationale": "The returned reference belongs to the selected zero-based position, even if that reference is null."
+}
