@@ -3,8 +3,11 @@
 This development build contains reviewed claims and the corresponding
 research materials. It has no active release selection, certification
 or live trust. Its results are unqualified. Use it for inspection only.
-No Algorithm Index license or permission to redistribute is granted here.
-The unmodified Commons Engine 1.1.1 sources include their LICENSE and NOTICE.
+Keep the Algorithm Index [code terms](LICENSE), [data terms](LICENSE-DATA)
+and [credit and exclusions](NOTICE) with this kit. They apply to authorized
+original contributions. The bundled Commons Engine 1.1.1 has separate files
+in `commons_engine/LICENSE` and `commons_engine/NOTICE`. Retain both sets.
+No permission to redistribute external sources or publish this kit follows.
 
 Extract the kit in a new directory. Use Python 3.11 or later in that
 directory. No package installation or network connection is needed.

@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+KIT_TERMS = ("LICENSE", "LICENSE-DATA", "NOTICE")
 FAMILIES = tuple(f"P{i}" for i in range(1, 7))
 STATES = {"verified", "examined", "unresolved", "inapplicable", "outside"}
 
