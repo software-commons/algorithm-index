@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "f28be04eb2467847299e9a7ba37ff6e2c9a4008cc44afb25a1e9c903af921fd3",
+  "dimension": "wraparound",
+  "rationale": "The wrap check precedes the resize test. A later normalization by the helper is a separate step."
+}

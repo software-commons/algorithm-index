@@ -2,8 +2,8 @@
   "campaign": "AI-1",
   "cutoff": "2026-12-30",
   "dimension_checks": {
-    "unresolved": 1380,
-    "verified": 34
+    "unresolved": 1370,
+    "verified": 44
   },
   "dispositions": {
     "excluded": 6,
@@ -63,7 +63,7 @@
     "a8a1019ff10d25a6c9612539809aa152": "f2e25df6dfc3ec63338d1ace9fe316c8a8120e50d7762d7370beb94fb9423f82",
     "a8ab77ff4078bbee1d34ec591ccc5051": "00a43fc32fb6063b94eaf11af3756e432e5407accfd02d05688836f6b97834fd",
     "a8b947fd2b86a637b6937b8be2f4635d": "3a09b6adb9ee53f170094126c55860194b228bd25e2bca022b605ecaf25f72b7",
-    "a97217a33dbaf7541112caa2ac241d06": "e13451d6679ceeca074ff573586f5179fd1c191359fa1d5c076b86146738004c",
+    "a97217a33dbaf7541112caa2ac241d06": "cbcc759ecba5af590b87b40bc9dc33c233eee7d22e8752b8380e5a284b96ad7d",
     "aa2a8c0b521a32e2ddf4231b48267eda": "7f0750f496eea2ded3e7475b9feea257b2d720388196c08ff3432fa98fbada97",
     "aa2e5f99a54cd2c5c5ad1f3dd5a3f244": "fedc765d7431ec6d7fa073ad850eb5e2ba538efd0ef4a375f697d38449e37f5f",
     "aa57e6b8262ce82d323f95e05c51cb1f": "eb8bdd28da93c73f6d6e92b1f755a6d80e767a7f8f13eb9ee4e1cb81cc7717f8",

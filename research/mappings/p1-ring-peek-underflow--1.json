@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "b8a96460ba0b601f5eaed3e9ebe82ef0829db860ca51032d6834af2d30806826",
+  "dimension": "underflow",
+  "rationale": "The guard tests emptiness by count. A stored null and an attempt to peek into an empty queue are distinct."
+}

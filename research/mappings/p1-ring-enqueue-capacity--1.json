@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "1cfe3eaaa556fc1951a6c453cf8bbfdad823f09ae1342c9dec5f4f9c193172fd",
+  "dimension": "capacity",
+  "rationale": "The fullness test uses the item count before insertion. It distinguishes expansion from rejection or replacement."
+}

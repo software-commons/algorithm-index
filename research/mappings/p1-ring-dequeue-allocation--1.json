@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "5a603e95d4b775fd917c84dd52ed89f814c0389a4135040cfa03b5a701a2c798",
+  "dimension": "allocation",
+  "rationale": "The call site and helper jointly locate allocation relative to removal. This makes no claim about garbage collection."
+}

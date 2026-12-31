@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "5e3f9e2df389367eb69b6f3e472915031ccebdcf787d870a2e08c4f0f13df504",
+  "dimension": "allocation",
+  "rationale": "This identifies the allocation and replacement order on the growth path. No behavior on allocation failure is inferred."
+}

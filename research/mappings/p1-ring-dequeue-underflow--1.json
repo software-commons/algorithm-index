@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "64bdfd4b4fee16e65d997857843fe45695daaf81e5a6a624c4908735cd859355",
+  "dimension": "underflow",
+  "rationale": "The count guard precedes any array access. It is independent of whether a live reference happens to be null."
+}

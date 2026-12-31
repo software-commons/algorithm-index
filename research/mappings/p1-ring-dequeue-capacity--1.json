@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "15d390bfdc541faafa9664737291e93437363b77806e2e14047acfbf0394cbf7",
+  "dimension": "capacity",
+  "rationale": "Both conditions follow the decrement. A count of zero and a count merely below the threshold do not trigger this resize."
+}

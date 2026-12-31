@@ -18,7 +18,7 @@ for reinspection. Do not count them as supporting evidence.
 
 ## Expected results fixed before implementation
 
-* For the current input, the 26 bound dimensions depend on six distinct
+* For the original input, the 26 bound dimensions depend on six distinct
   support sources. An incident on key-count revision 1 must reach all six
   associated claims and leave the other twenty unchanged. A change to just
   one claim must leave the other 25 intact. An unchanged replay of the
@@ -36,6 +36,16 @@ for reinspection. Do not count them as supporting evidence.
   an unrecognized change, a stale snapshot, a tampered replay, or a
   non-increasing successor revision. Reordering nodes and edges in JSON
   does not change a well-formed graph's meaning.
+
+## Later research snapshots
+
+The original checks above describe the first inventory. Eight traversal
+questions and ten circular queue questions bring the later snapshot to
+44 questions on 12 supporting source revisions. A key-count incident
+now leaves 38 answers untouched. A single affected key-count claim
+leaves 43. The circular queue listing affects ten questions. Withdrawing both queue listings also affects the
+two traversal frontiers, leaving 32 answers unchanged. Run the revision
+tests at the commit corresponding to the snapshot under examination.
 
 ## Scope
 

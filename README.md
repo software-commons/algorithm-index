@@ -18,6 +18,13 @@ The [array study](research/arrays.md) separates a single growth step from
 a prefix of appends. The [sorting study](research/sorting.md) tracks equal
 origins and distinguishes counter cells from other storage.
 
+## What survives when a circular queue shrinks?
+
+Walk through a [wrapped queue](research/circular-queue.md) with two
+remaining entries on opposite ends of the old array. Compare a successful
+read of a null item with an empty read. Simulate losing the source to see
+why the two traversal frontiers below still have support.
+
 ## Do repeated starts enter the queue twice?
 
 The [breadth-first study](research/breadth-first.md) compares directed
