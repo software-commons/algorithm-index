@@ -1,0 +1,24 @@
+{
+  "execution": "01a2cb8a-885f-72a2-818d-f4d2fbf14b07",
+  "task": "AI-1 P1 independent review",
+  "started": "2026-12-31T09:59:50Z",
+  "sealed_at": "2026-12-31T10:03:25Z",
+  "scope": "Exact proposed claims for ordinary calls on the unmodified named class only. Subclasses could override the empty check. Discovery cutoff 2026-12-30 UTC. This is a dated supplement. Evidence was reopened before research rationale.",
+  "questions_sha256": "1288b65c9d0cf30cbe446971714f5153e8bce3603b77b6e30618ffd834435e3e",
+  "locator": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/ResizingArrayQueue.java",
+  "sha256": "0a44839354e55b2efbcfa8b8b2b6fd920c02350a6c41825ce5515a7613fe50f0",
+  "control": "Connector transcription and fresh byte digest agree on the Git blob. Authorship and package match the code directory and pinned README. Lines 27 and 30 changed in prose from the last path commit. Neither Princeton exercise, linked code nor issue and errata checks displace the pinned methods. First printing postfix correction agrees with the Java Language Specification, Java SE 21 sections 15.14.2 and 15.26.1. The nearby strict below-quarter description refers to stack pop.",
+  "decision": "All ten descriptive readings appear supported by direct inspection. Pending independent finite challenge and reconciliation.",
+  "findings": {
+    "enqueue-capacity": "39-57, 75-97. Only pre-call equality of count and length selects doubling before assignment. Full and empty can both have matching cursors.",
+    "enqueue-allocation": "75-97. Temporary array created before copy, backing reference updated after loop. No rejection or overwriting the head in place.",
+    "enqueue-copy": "75-97. Old head offsets reduced using pre-switch length, destination starts at zero. Next insertion at old count is the triggering write.",
+    "enqueue-wraparound": "75-97. Java postfix yields the previous index but commits the increment while evaluating the subscript, then assignment, conditional reset, count increase. Final state cannot distinguish an increment delayed until after storage.",
+    "dequeue-underflow": "58-65, 99-114. Count zero causes the named exception without a read or move. A null element can be returned on a nonempty queue.",
+    "dequeue-capacity": "75-85, 99-114. Positive equality after decrement with integer quarter selects half. Removing from two elements at length eight leaves one and does not shrink. At length two a zero quotient is excluded by positivity.",
+    "dequeue-allocation": "75-85, 99-114. Discarded slot is nulled, then size and head adjusted before any replacement array creation.",
+    "dequeue-copy": "75-85, 99-114. On shrink use the advanced head and old modulus for remaining references, then set write cursor to survivors.",
+    "dequeue-wraparound": "75-85, 99-114. At the original last slot, read cursor moves to zero before testing shrink, even on removal to empty.",
+    "peek-underflow": "58-65, 116-124. The same count guard applies. Otherwise only a slot read occurs, including a possible null."
+  }
+}

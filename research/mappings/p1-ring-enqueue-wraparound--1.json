@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "4a1467c5a0d31b70646751eeb47ad2d44f2f71289e6954317f16190cad66539f",
+  "dimension": "wraparound",
+  "rationale": "The postfix expression selects the earlier slot while advancing the field. The explicit comparison and possible reset follow the store."
+}

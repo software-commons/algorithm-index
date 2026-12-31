@@ -1,4 +1,16 @@
 {
+  "bindings": {
+    "dequeue/allocation": "p1-ring-dequeue-allocation--1",
+    "dequeue/capacity": "p1-ring-dequeue-capacity--1",
+    "dequeue/copy": "p1-ring-dequeue-copy--1",
+    "dequeue/underflow": "p1-ring-dequeue-underflow--1",
+    "dequeue/wraparound": "p1-ring-dequeue-wraparound--1",
+    "enqueue/allocation": "p1-ring-enqueue-allocation--1",
+    "enqueue/capacity": "p1-ring-enqueue-capacity--1",
+    "enqueue/copy": "p1-ring-enqueue-copy--1",
+    "enqueue/wraparound": "p1-ring-enqueue-wraparound--1",
+    "peek/underflow": "p1-ring-peek-underflow--1"
+  },
   "disposition": "included",
   "family": "P1",
   "id": "a97217a33dbaf7541112caa2ac241d06",
@@ -6,27 +18,27 @@
   "origin": "AI-1 research/brief.md at 18a35f93911baf72a3960ea6054272984d75a260, P1 with research/omissions.md",
   "questions": {
     "dequeue": {
-      "allocation": "unresolved",
-      "capacity": "unresolved",
-      "copy": "unresolved",
+      "allocation": "verified",
+      "capacity": "verified",
+      "copy": "verified",
       "overflow": "unresolved",
-      "underflow": "unresolved",
-      "wraparound": "unresolved"
+      "underflow": "verified",
+      "wraparound": "verified"
     },
     "enqueue": {
-      "allocation": "unresolved",
-      "capacity": "unresolved",
-      "copy": "unresolved",
+      "allocation": "verified",
+      "capacity": "verified",
+      "copy": "verified",
       "overflow": "unresolved",
       "underflow": "unresolved",
-      "wraparound": "unresolved"
+      "wraparound": "verified"
     },
     "peek": {
       "allocation": "unresolved",
       "capacity": "unresolved",
       "copy": "unresolved",
       "overflow": "unresolved",
-      "underflow": "unresolved",
+      "underflow": "verified",
       "wraparound": "unresolved"
     }
   },

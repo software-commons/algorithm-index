@@ -72,7 +72,7 @@ Use the original knowledge digest with `--digest` and the exact source
 revision from `sces/records/source` with `--without-source`.
 
 ```sh
-python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"traverse","dimension":"frontier"}}' --digest b83f2130c44605f73cd5a532f99118caec9ab3f44efd0c2791cdd38848429cf9 --without-source p6-queue--1
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"traverse","dimension":"frontier"}}' --digest 72a717de305a60822fdb1ddb419b8f5746836b5913d337f83d5648db56e479ba --without-source p6-queue--1
 python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"traverse","dimension":"frontier"}}'
 ```
 

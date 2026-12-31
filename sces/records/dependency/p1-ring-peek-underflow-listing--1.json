@@ -1,0 +1,1 @@
+{"basis":{"id":"p1-ring","kind":"source","revision":1},"citation":{"locator":"ResizingArrayQueue.java lines 58-65, 116-124","modality":"descriptive"},"claim":{"id":"p1-ring-peek-underflow","kind":"claim","revision":1},"id":"p1-ring-peek-underflow-listing","kind":"dependency","relation":"support","revision":1}

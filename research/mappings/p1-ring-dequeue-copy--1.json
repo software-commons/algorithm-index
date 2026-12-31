@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "f364fa6af95604a47ed282e9248ef1602d35f052ecf6ccdfb1127433d1bcc21e",
+  "dimension": "copy",
+  "rationale": "The new count controls the copy length. The removed slot does not determine the first copied reference."
+}

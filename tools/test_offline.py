@@ -159,6 +159,28 @@ class Offline(unittest.TestCase):
         other = self.scenario(["p6-queue--1"], "guarantees", **args)
         self.assertEqual(other["answer"]["details"], self.ask("guarantees", **args)["details"])
 
+    def test_ring_copy_needs_the_correct_listing(self):
+        args = dict(operation="dequeue", dimension="copy")
+        key = "p1-ring-dequeue-copy--1"
+        source = "p1-ring--1"
+        before = self.ask("filter", **args)
+        self.assertEqual(before["result"]["value"]["matched"], [key])
+        self.assertEqual(before["details"][0]["claim"]["value"], "remaining-head-first")
+        run = self.scenario([source], "filter", **args)
+        self.assertEqual(len(run["affected"]), 10)
+        self.assertTrue(all(v.startswith("p1-ring-") for v in run["affected"]))
+        self.assertIn(key, run["affected"])
+        self.assertEqual(run["answer"]["result"]["value"]["matched"], [])
+        self.assertEqual(run["answer"]["result"]["value"]["unresolved"], sorted(run["affected"]))
+        self.assertEqual(run["answer"]["details"], [])
+        self.assertEqual(run["qualification"], "unqualified")
+        blocked = self.scenario([source], "lookup", id="p1-ring-dequeue-copy")
+        self.assertEqual(blocked["blocked"], [key])
+        self.assertIsNone(blocked["answer"])
+        other = self.scenario(["p6-queue--1"], "filter", **args)
+        self.assertEqual(other["answer"]["details"], before["details"])
+        self.assertEqual(before, self.ask("filter", **args))
+
     def test_remove_every_source(self):
         sources = [Path(path).stem for path in self.files if path.startswith("sces/records/source/")]
         claims = {Path(path).stem for path in self.files if path.startswith("sces/records/claim/")}

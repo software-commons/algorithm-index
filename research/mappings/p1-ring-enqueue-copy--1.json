@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "d31bfafe7037973a2030d9e4a9156d361a7aa79555ce4656738a11c961ec7ad9",
+  "dimension": "copy",
+  "rationale": "The old array remains the source throughout the copy. This resolves the destination for an insertion after a wrapped full state."
+}
