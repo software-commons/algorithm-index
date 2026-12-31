@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "65fe34cda4873e35620cf97833b83be206edf37e769f3b9a9104965668065a34",
+  "dimension": "resize",
+  "rationale": "Defines the shrink trigger and floor in terms of the current capacity and the remaining occupancy."
+}

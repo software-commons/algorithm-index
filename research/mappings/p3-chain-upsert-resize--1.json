@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "0b332b8b5a3a33a65b825e9be640a88f531431102a3131255959a09a7556ac73",
+  "dimension": "resize",
+  "rationale": "Specifies whether replacing an existing binding can take the same growth path as inserting a new key."
+}

@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "41d47217b7b2c10868aa57f54b7cf74692514aa87756ca3d7115b064010c93bf",
+  "dimension": "map",
+  "rationale": "Identifies precisely which key-value pairs the replacement receives and when the triggering write enters or leaves the map."
+}

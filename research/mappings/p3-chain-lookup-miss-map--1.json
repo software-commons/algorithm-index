@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "e2b613fdd5ab4ddd96b32526f73f135931e061db21943ca28a0f8c1c2d6913df",
+  "dimension": "map",
+  "rationale": "Identifies the missing-key result and the convention that disambiguates it from a stored value."
+}

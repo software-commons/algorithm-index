@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "4b968f3e3fa90f8a4761c8ae7461d4c32a066b39764cb6391db6f82f6649a1cd",
+  "dimension": "load",
+  "rationale": "Defines which counts enter the load test and whether the incoming record participates."
+}

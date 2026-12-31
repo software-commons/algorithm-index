@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "ef18c282309bf7cf4e6bdd02ed78e08919cd27281927cca3a65427d4bbd6a604",
+  "dimension": "map",
+  "rationale": "Establishes the effect of a deletion request for both a present and an absent dictionary key."
+}

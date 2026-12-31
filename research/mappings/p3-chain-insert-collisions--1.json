@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "a3394d0b0360c478796773f2e9e9a10a95bfd4c3d04aef8f7eaecf23a3167b07",
+  "dimension": "collisions",
+  "rationale": "Identifies where an additional unequal key is placed when its destination is already occupied."
+}

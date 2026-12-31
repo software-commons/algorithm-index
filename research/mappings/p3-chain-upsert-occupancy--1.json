@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "24d5484282e26a55c1e375a1f4b07e1a80074494fe78a11159934c5eb65aa79f",
+  "dimension": "occupancy",
+  "rationale": "Distinguishes the two count updates for a fresh pair from a replacement at the same key."
+}

@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "9dc003ecae73d03b5810c1e4904a354e67e531ae675a08dbaf9d078710daf114",
+  "dimension": "collisions",
+  "rationale": "Explains how a hit behind other keys in the same chain is distinguished from those keys."
+}

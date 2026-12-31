@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "1540d778fe5da356d593859054b2bd6571a84a16687363027ad3ec4ea666a19a",
+  "dimension": "cleanup",
+  "rationale": "Identifies how the chain removes a record and repairs the links that keep the remaining keys accessible."
+}

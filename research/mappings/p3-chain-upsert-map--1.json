@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "bb9301c9e670252550a80bc057ba1f7b957076ad79637d7429cc227a71bd90a3",
+  "dimension": "map",
+  "rationale": "Separates the three possible dictionary actions selected by key presence and the supplied value."
+}

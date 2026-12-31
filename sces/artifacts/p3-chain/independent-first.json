@@ -1,0 +1,1752 @@
+{
+  "additional": [
+    {
+      "bytes": 10383,
+      "finish": "2026-12-31T10:28:30.063555+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/",
+      "last_modified": null,
+      "sha256": "3196143c3419a08f41fd1a0d1b58c2a3abd39b6a46e9373776812a92337b1530",
+      "start": "2026-12-31T10:28:29.873323+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/"
+    },
+    {
+      "bytes": 24527,
+      "finish": "2026-12-31T10:28:30.185316+00:00",
+      "landed": "https://algs4.cs.princeton.edu/34hash/SeparateChainingLiteHashST.java.html",
+      "last_modified": "Thu, 10 Dec 2026 00:11:30 GMT",
+      "sha256": "14a76256b2e30d498c35ddf4d9bae1a9d3ab26d2bdfe3a8754a8db0f9561c111",
+      "start": "2026-12-31T10:28:30.065594+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/34hash/SeparateChainingLiteHashST.java.html"
+    },
+    {
+      "bytes": 44481,
+      "finish": "2026-12-31T10:28:30.385190+00:00",
+      "landed": "https://algs4.cs.princeton.edu/34hash/SeparateChainingHashST.java.html",
+      "last_modified": "Sun, 20 Dec 2026 16:49:15 GMT",
+      "sha256": "3e1caa1668740d0b728eca775703c1465f0628cba4a2073bbad11296207045ab",
+      "start": "2026-12-31T10:28:30.189217+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/34hash/SeparateChainingHashST.java.html"
+    },
+    {
+      "bytes": 360852,
+      "finish": "2026-12-31T10:28:30.527802+00:00",
+      "landed": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5",
+      "last_modified": null,
+      "sha256": "5e4cfe7610e0ecba31bf934f52c3266cecf71d2cdab8984a4b10df5dfe3ce5c1",
+      "start": "2026-12-31T10:28:30.387918+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5"
+    },
+    {
+      "bytes": 420797,
+      "finish": "2026-12-31T10:28:30.712818+00:00",
+      "landed": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.14.2",
+      "last_modified": null,
+      "sha256": "51f5fcea8d5d078e8413b95639f30f537b02e2be3c5540336b0741e5cc9091c0",
+      "start": "2026-12-31T10:28:30.576197+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.14.2"
+    },
+    {
+      "bytes": 48110,
+      "finish": "2026-12-31T10:28:30.837152+00:00",
+      "landed": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html",
+      "last_modified": null,
+      "sha256": "3490f6227535f9640223bc5e769bd52ec2b711f774fa9ab52a18c50a2e402841",
+      "start": "2026-12-31T10:28:30.755232+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html"
+    },
+    {
+      "bytes": 172471,
+      "finish": "2026-12-31T10:28:31.019615+00:00",
+      "landed": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html",
+      "last_modified": null,
+      "sha256": "b0167a5a06cab6d6c4906bd1ada1fbe948cb82a4b34bc0893632d2f56473c97d",
+      "start": "2026-12-31T10:28:30.844984+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html"
+    }
+  ],
+  "connector": [
+    {
+      "args": {
+        "commit_sha": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+        "repo_full_name": "kevin-wayne/algs4"
+      },
+      "error": false,
+      "finish": "2026-12-31 10:26:30 UTC",
+      "sha": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+      "start": "2026-12-31 10:26:29 UTC",
+      "tool": "github.fetch_commit",
+      "url": "https://github.com/kevin-wayne/algs4/commit/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a"
+    },
+    {
+      "args": {
+        "path": "src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java",
+        "ref": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+        "repository_full_name": "kevin-wayne/algs4"
+      },
+      "error": false,
+      "finish": "2026-12-31 10:26:31 UTC",
+      "sha": "8cc3c0c916f206b68c2ca4c85e108a9f1f3c8288",
+      "start": "2026-12-31 10:26:30 UTC",
+      "tool": "github.fetch_file",
+      "url": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java"
+    },
+    {
+      "args": {
+        "path": "src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java",
+        "ref": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+        "repository_full_name": "kevin-wayne/algs4"
+      },
+      "error": false,
+      "finish": "2026-12-31 10:26:31 UTC",
+      "sha": "c9e4eb4543dda95b01f2bf48583202388e81d4ed",
+      "start": "2026-12-31 10:26:31 UTC",
+      "tool": "github.fetch_file",
+      "url": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java"
+    },
+    {
+      "args": {
+        "path": "src/main/java/edu/princeton/cs/algs4/Queue.java",
+        "ref": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+        "repository_full_name": "kevin-wayne/algs4"
+      },
+      "error": false,
+      "finish": "2026-12-31 10:26:31 UTC",
+      "sha": "713c97230bb60edd170fb29037202a264540a4b9",
+      "start": "2026-12-31 10:26:31 UTC",
+      "tool": "github.fetch_file",
+      "url": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/Queue.java"
+    }
+  ],
+  "context": {
+    "events": [
+      {
+        "args": {
+          "path": "README.md",
+          "ref": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+          "repository_full_name": "kevin-wayne/algs4"
+        },
+        "error": false,
+        "finish": "2026-12-31 10:27:39 UTC",
+        "sha": "06ce5059e0834beb759ec39d1ff46c55b85c8e03",
+        "start": "2026-12-31 10:27:39 UTC",
+        "tool": "github.fetch_file",
+        "url": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/README.md"
+      },
+      {
+        "args": {
+          "path": "src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java",
+          "ref": "9ab99668a462c1943ced900f7eb11622cabb2685",
+          "repository_full_name": "kevin-wayne/algs4"
+        },
+        "error": false,
+        "finish": "2026-12-31 10:27:40 UTC",
+        "sha": "a6e0ca14027c9e1b2fcaf3aa25165ed570d5024a",
+        "start": "2026-12-31 10:27:39 UTC",
+        "tool": "github.fetch_file",
+        "url": "https://github.com/kevin-wayne/algs4/blob/9ab99668a462c1943ced900f7eb11622cabb2685/src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java"
+      },
+      {
+        "args": {
+          "query": "SeparateChainingHashST",
+          "repository_full_name": "kevin-wayne/algs4",
+          "topn": 20
+        },
+        "error": false,
+        "finish": "2026-12-31 10:27:51 UTC",
+        "start": "2026-12-31 10:27:51 UTC",
+        "tool": "github.search_issues",
+        "urls": []
+      },
+      {
+        "args": {
+          "query": "SequentialSearchST",
+          "repository_full_name": "kevin-wayne/algs4",
+          "topn": 20
+        },
+        "error": false,
+        "finish": "2026-12-31 10:27:52 UTC",
+        "start": "2026-12-31 10:27:51 UTC",
+        "tool": "github.search_issues",
+        "urls": []
+      },
+      {
+        "args": {
+          "query": "Queue.java iterator",
+          "repository_full_name": "kevin-wayne/algs4",
+          "topn": 20
+        },
+        "error": false,
+        "finish": "2026-12-31 10:27:53 UTC",
+        "start": "2026-12-31 10:27:52 UTC",
+        "tool": "github.search_issues",
+        "urls": []
+      }
+    ],
+    "page_check": {
+      "finish": "2026-12-31T10:29:01.9048744+00:00",
+      "locator": "HTML 325\u2013340, page 474",
+      "start": "2026-12-31T10:29:01.4747315+00:00",
+      "status": 200,
+      "tool": "PowerShell Invoke-WebRequest -Method Get",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing5.php"
+    },
+    "prior_failure": {
+      "error": "Sandbox connection unavailable. Explicit approved read-only retry succeeded.",
+      "finish": "2026-12-31T10:26:56.946100Z",
+      "start": "2026-12-31T10:26:56.691427Z",
+      "tool": "gh api --method GET",
+      "url": "https://api.github.com/repos/kevin-wayne/algs4"
+    },
+    "search": "Web keyword searches of the Princeton chapter and listings, author repository link and errata. Web viewer failed to open Princeton. Reopened authors' pages directly over HTTPS. Verified Java SE 17 via web and HTTPS. Bounded GitHub issue queries gave no leads. Neither search silence nor alternate versions settle these claims."
+  },
+  "contrary": [
+    "At the immediate parent 9ab99668a462c1943ced900f7eb11622cabb2685, SeparateChainingHashST 152\u2013164 tests growth even before knowing if the key exists. Lines 174\u2013183 call chain deletion on a miss and decrement the table first on a hit. Inapplicable to ad3d5c4 at 165\u2013183 and 192\u2013202.",
+    "The correction for printings five to seven at p. 474 gives a growth threshold of eight times the chain count and a shrink threshold of twice the count. This does not set the growth threshold of the Java listing. Its line 175 uses ten. The Princeton HTML listing at 194\u2013211 and 221\u2013230 is consistent with the Git pin on the decisive branches. Page dates do not establish original publication.",
+    "SeparateChainingLiteHashST HTML 39\u201340, 65\u201380 and 107\u2013126 uses a fixed initial layout, does not grow, and throws for deletion, including a null write. This is a separate variant. No generalization.",
+    "Bounded screening of the linked videos and eight printing errata pages for hash, separate chaining, resize, queue and helper terms, and the two latest default branch file touches for each source, found no controlling correction to these lines. Search is incomplete by design. Missing hits are not negative evidence."
+  ],
+  "controlled_get": [
+    {
+      "archived": false,
+      "default": "master",
+      "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+      "exit": 0,
+      "finish": "2026-12-31T10:27:06.202125Z",
+      "fork": false,
+      "repo": "kevin-wayne/algs4",
+      "start": "2026-12-31T10:27:05.556932Z",
+      "tool": "gh api --method GET",
+      "url": "https://api.github.com/repos/kevin-wayne/algs4",
+      "visibility": "public"
+    },
+    {
+      "authored": "2026-12-29T15:43:18Z",
+      "committed": "2026-12-29T15:43:18Z",
+      "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+      "exit": 0,
+      "finish": "2026-12-31T10:27:06.826809Z",
+      "parents": [
+        "9ab99668a462c1943ced900f7eb11622cabb2685"
+      ],
+      "sha": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+      "start": "2026-12-31T10:27:06.202338Z",
+      "tool": "gh api --method GET",
+      "tree": "03a920120a8db5fe05ffb310adda7ae76333a80c",
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/commits/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a"
+    },
+    {
+      "blob": "8cc3c0c916f206b68c2ca4c85e108a9f1f3c8288",
+      "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+      "exit": 0,
+      "finish": "2026-12-31T10:27:07.349424Z",
+      "receipt": {
+        "capture": "gh-api-8cc3c0c916f206b68c2ca4c85e108a9f1f3c8288-2026-12-31t102707349424z",
+        "event": "direct-inspection",
+        "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+        "locator": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java",
+        "retrieved_at": "2026-12-31T10:27:07.349424Z",
+        "sha256": "90069d086fb7aa7f7dd91381bfdea091f73c7f35e0c19fe72110589b39d0cc14",
+        "source": {
+          "id": "p3-chain-table",
+          "kind": "source",
+          "revision": 1
+        }
+      },
+      "size": 9610,
+      "start": "2026-12-31T10:27:06.847977Z",
+      "tool": "gh api --method GET",
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/contents/src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java?ref=ad3d5c4ddde295e7a9ad5550b76fb5dceced264a"
+    },
+    {
+      "blob": "c9e4eb4543dda95b01f2bf48583202388e81d4ed",
+      "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+      "exit": 0,
+      "finish": "2026-12-31T10:27:07.846022Z",
+      "receipt": {
+        "capture": "gh-api-c9e4eb4543dda95b01f2bf48583202388e81d4ed-2026-12-31t102707846022z",
+        "event": "direct-inspection",
+        "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+        "locator": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java",
+        "retrieved_at": "2026-12-31T10:27:07.846022Z",
+        "sha256": "ebdaddce1fec28ff02a9d643476a6a45e47a599d311a52b89aac7dd4bedda32c",
+        "source": {
+          "id": "p3-chain-list",
+          "kind": "source",
+          "revision": 1
+        }
+      },
+      "size": 8305,
+      "start": "2026-12-31T10:27:07.349971Z",
+      "tool": "gh api --method GET",
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/contents/src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java?ref=ad3d5c4ddde295e7a9ad5550b76fb5dceced264a"
+    },
+    {
+      "blob": "713c97230bb60edd170fb29037202a264540a4b9",
+      "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+      "exit": 0,
+      "finish": "2026-12-31T10:27:08.343035Z",
+      "receipt": {
+        "capture": "gh-api-713c97230bb60edd170fb29037202a264540a4b9-2026-12-31t102708343035z",
+        "event": "direct-inspection",
+        "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+        "locator": "https://github.com/kevin-wayne/algs4/blob/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a/src/main/java/edu/princeton/cs/algs4/Queue.java",
+        "retrieved_at": "2026-12-31T10:27:08.343035Z",
+        "sha256": "b79ef9336bfb2d57527bfcd2a89fc946ef53e5199a0963acac111bdab5452895",
+        "source": {
+          "id": "p6-queue",
+          "kind": "source",
+          "revision": 2
+        }
+      },
+      "size": 6521,
+      "start": "2026-12-31T10:27:07.846839Z",
+      "tool": "gh api --method GET",
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/contents/src/main/java/edu/princeton/cs/algs4/Queue.java?ref=ad3d5c4ddde295e7a9ad5550b76fb5dceced264a"
+    }
+  ],
+  "corrections": [
+    {
+      "bytes": 15159,
+      "finish": "2026-12-31T10:28:50.085809+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-videos.php",
+      "matches": [
+        256
+      ],
+      "sha256": "8ea9438ccba56c7ad46f12f37fb96bf51f988dead70c89cb138cd74bda97d85e",
+      "start": "2026-12-31T10:28:49.687390+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-videos.php"
+    },
+    {
+      "bytes": 14406,
+      "finish": "2026-12-31T10:28:50.251887+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing11.php",
+      "matches": [
+        483,
+        491
+      ],
+      "sha256": "a0cb4e8518ae5108d02986787e7eb50729bb3a91f31290fc0fa5623d2a711a23",
+      "start": "2026-12-31T10:28:50.090753+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing11.php"
+    },
+    {
+      "bytes": 9993,
+      "finish": "2026-12-31T10:28:50.971621+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing9.php",
+      "matches": [],
+      "sha256": "974e03d6faf568942aff870c4522366872dbd828f2d5b6b20db77c0239e0dec7",
+      "start": "2026-12-31T10:28:50.877621+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing9.php"
+    },
+    {
+      "bytes": 7622,
+      "finish": "2026-12-31T10:28:51.067457+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing8.php",
+      "matches": [],
+      "sha256": "41fb3617d61734833127091b3045ce14854a7547e42d7eccce07f6fb7e5ca482",
+      "start": "2026-12-31T10:28:50.973867+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing8.php"
+    },
+    {
+      "bytes": 13532,
+      "finish": "2026-12-31T10:28:51.402859+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing5.php",
+      "matches": [
+        329,
+        330,
+        335,
+        336
+      ],
+      "sha256": "09de1ebadfc3a04e027daa35ad34a0bccc5e45ea98b5fb9655573d6a4dd06e26",
+      "start": "2026-12-31T10:28:51.069179+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing5.php"
+    },
+    {
+      "bytes": 8962,
+      "finish": "2026-12-31T10:28:51.517581+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing4.php",
+      "matches": [],
+      "sha256": "c4147eda609e8ab253aed1950d29535770637d53c221b04d99f70572530cbec4",
+      "start": "2026-12-31T10:28:51.406678+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing4.php"
+    },
+    {
+      "bytes": 13554,
+      "finish": "2026-12-31T10:28:51.630645+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing3.php",
+      "matches": [],
+      "sha256": "9fc4b7c23e7da3d6b72a8d0e1cb2a914a0464de702fa898f8e7787a1fbba1465",
+      "start": "2026-12-31T10:28:51.519818+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing3.php"
+    },
+    {
+      "bytes": 17416,
+      "finish": "2026-12-31T10:28:51.745552+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing2.php",
+      "matches": [],
+      "sha256": "3feee1cb434c44b4d2acf488292d1e94a958a82e59195550eeaa26d8cc75e521",
+      "start": "2026-12-31T10:28:51.634471+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing2.php"
+    },
+    {
+      "bytes": 28862,
+      "finish": "2026-12-31T10:28:51.880228+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/errata-printing1.php",
+      "matches": [
+        781,
+        785,
+        795,
+        805,
+        809,
+        813,
+        1037,
+        1041
+      ],
+      "sha256": "a9d5eff2cc8e3bc9994218a00fd2d3dd401bfa997175fecf46a2f34a899072e0",
+      "start": "2026-12-31T10:28:51.748000+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/errata-printing1.php"
+    },
+    {
+      "exit": 0,
+      "finish": "2026-12-31T10:28:52.520678+00:00",
+      "start": "2026-12-31T10:28:51.887611+00:00",
+      "tool": "gh api --method GET",
+      "touches": [
+        [
+          "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+          "2026-12-29T15:43:18Z"
+        ],
+        [
+          "6157ca02644bdc24892ffbac1cf449d5169e71de",
+          "2025-01-06T14:41:48Z"
+        ]
+      ],
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/commits?per_page=2&path=src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java"
+    },
+    {
+      "exit": 0,
+      "finish": "2026-12-31T10:28:53.082166+00:00",
+      "start": "2026-12-31T10:28:52.521970+00:00",
+      "tool": "gh api --method GET",
+      "touches": [
+        [
+          "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+          "2026-12-29T15:43:18Z"
+        ],
+        [
+          "6157ca02644bdc24892ffbac1cf449d5169e71de",
+          "2025-01-06T14:41:48Z"
+        ]
+      ],
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/commits?per_page=2&path=src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java"
+    },
+    {
+      "exit": 0,
+      "finish": "2026-12-31T10:28:53.658781+00:00",
+      "start": "2026-12-31T10:28:53.082909+00:00",
+      "tool": "gh api --method GET",
+      "touches": [
+        [
+          "6157ca02644bdc24892ffbac1cf449d5169e71de",
+          "2025-01-06T14:41:48Z"
+        ],
+        [
+          "bee1ca881c88471d917bd10ed394c1c7047a0c6a",
+          "2023-08-18T23:41:17Z"
+        ]
+      ],
+      "url": "https://api.github.com/repos/kevin-wayne/algs4/commits?per_page=2&path=src/main/java/edu/princeton/cs/algs4/Queue.java"
+    }
+  ],
+  "dissent": [],
+  "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+  "first_findings": [
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-hit-map-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Presence takes the non-null branch of a delegated lookup. The null write path prevents stored nulls.",
+          "hash": "6c5130eab1db92087fbacecb849cbf2a3d1e00e0e34c33ebc7899351df0fe429",
+          "lines": "19-28, 136-153, 165-170",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-hit-map-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The first successful comparison returns its stored value, including a value replaced since insertion.",
+          "hash": "e9ebc28ebc49ecff4856faa68683d90c472adf7f94396da0ebad243bac5557ed",
+          "lines": "114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare a fresh equal key after overwriting with zero. Test a false-like value against null.",
+      "conclusion": "supported",
+      "id": "p3-chain-lookup-hit-map",
+      "result": "Zero remains a hit. Replacement changes the associated value and preserves the existing entry.",
+      "sha256": "5995f5092ec08b9e427b84d341bed238475dfa5d2707c970cfb08bedb416bb98"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-hit-collisions-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The live routing routine selects one indexed table. The similarly named textbook helper at lines 95\u201398 is outside the call path.",
+          "hash": "aafdf09dc6fcbac2936e683242c404fecba87fcfefb84b26dc0e49bd6e17e3ef",
+          "lines": "50-55, 100-107, 136-153",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-hit-collisions-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Traversal starts at the head and the equality branch returns immediately.",
+          "hash": "44347febf33471a074d99500bf41d02b9f38147305d85a1550f7d99492ab5589",
+          "lines": "64-79, 127-134",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Distinguish a matching head from a matching interior or tail behind unequal entries.",
+      "conclusion": "supported",
+      "id": "p3-chain-lookup-hit-collisions",
+      "result": "Read probes match exactly the prefix ending at the requested label. There is no second-chain fallback in the listing.",
+      "sha256": "9dc003ecae73d03b5810c1e4904a354e67e531ae675a08dbaf9d078710daf114"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-miss-map-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The membership predicate tests the lookup against null. A null write delegates to deletion and exits.",
+          "hash": "9aed637016610a30a96e950e85f7bb6674fa97a6dde727e6cceaafc6c09d0e5d",
+          "lines": "19-28, 136-153, 165-170",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-miss-map-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "An exhausted scan returns null. The list also prevents a stored null through its own writer.",
+          "hash": "7ea559cacad405196fed2b0578c8d6dd538d7da526aab3a47e3128f612b26d77",
+          "lines": "114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Try a never-seen label and repeat a read after a null write.",
+      "conclusion": "supported",
+      "id": "p3-chain-lookup-miss-map",
+      "result": "Both are misses. Neither is confusable with an ordinary zero value.",
+      "sha256": "e2b613fdd5ab4ddd96b32526f73f135931e061db21943ca28a0f8c1c2d6913df"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-miss-collisions-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The constructor assigns a chain object even to an empty slot. Retrieval queries only its selected object.",
+          "hash": "4175f4e82680d2e82d500f1517e3e30b5086d46787a31ca5842fa5bd2ddf869f",
+          "lines": "50-55, 70-79, 100-107, 136-153",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-lookup-miss-collisions-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The only early exit inside the loop requires equality. Traversing beyond the last node reaches the null link.",
+          "hash": "6aa0b45a064b8555f4078a51dbcb8a3561e4294da295a3e9bd7eb2b375364901",
+          "lines": "64-79, 127-134",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare empty and occupied chains when the requested key is absent.",
+      "conclusion": "supported",
+      "id": "p3-chain-lookup-miss-collisions",
+      "result": "Empty misses have no node probes. Occupied misses examine the whole selected group in order.",
+      "sha256": "59ffb814c4bf1430690e66bcc1a5e1c2fabf0609a6f25a8c6cbf36d280935082"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-map-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "After any resize, the writer targets the selected list with the supplied arguments.",
+          "hash": "74397bc91d54f49bbc587e18361abd1e915599b9d9158afc07ecfe4a982674b4",
+          "lines": "19-28, 100-107, 155-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-map-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "An exhausted comparison loop reaches node construction with the supplied key and value.",
+          "hash": "6ab9cf30fc742556bf4740043afae452d89bf7fdacb7fef81e048d47a648e622",
+          "lines": "64-79, 114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Try an unseen key sharing a destination with a different key, including after redistribution.",
+      "conclusion": "supported",
+      "id": "p3-chain-insert-map",
+      "result": "The new identity tag and value appear once alongside all prior associations.",
+      "sha256": "9ca44f1ebdfa136ef7122df3d5e55e11e7006b54532fce3bd44a938336ae2f5a"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-collisions-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The table recalculates the destination after any growth before dispatching the final write.",
+          "hash": "e78035c456e6a27260f235a2df2e761169314d33873dfd174e4cdfba8b2f21b2",
+          "lines": "50-55, 100-107, 165-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-collisions-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The constructor receives the prior head as its link before the head assignment takes effect.",
+          "hash": "5527c6087207e8499501fecb20d0621bd4c75fd9220af2872cfa818738b90b28",
+          "lines": "64-79, 114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Challenge append instead of prepend. Check the prior head and remaining suffix for insertions without a rebuild.",
+      "conclusion": "supported",
+      "id": "p3-chain-insert-collisions",
+      "result": "Appending diverges at directed step 2. After a rebuild the relevant previous head is the one in the replacement.",
+      "sha256": "a3394d0b0360c478796773f2e9e9a10a95bfd4c3d04aef8f7eaecf23a3167b07"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-load-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The pair and chain fields are used in a non-strict threshold comparison inside the absence branch and before the count increment.",
+          "hash": "b47bf33c0a779612be232ca2ac9b4810e0dfa9835eef51339e51ce44758ea01c",
+          "lines": "50-55, 61-79, 109-116, 165-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-load-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The helper's membership decision depends on an equal key with a non-null association.",
+          "hash": "47ac1c80dc0a189888e392ee2d795ef0599a0e46970914095615a15f1ac958fd",
+          "lines": "114-134",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare the print correction at eight per chain with the two adjacent Java boundary states.",
+      "conclusion": "supported",
+      "id": "p3-chain-insert-load",
+      "result": "The eight-pair alternative diverges on addition 33 at width four. The Java condition first fires for addition 41 in the trace.",
+      "sha256": "4b968f3e3fa90f8a4761c8ae7461d4c32a066b39764cb6391db6f82f6649a1cd"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-resize-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The requested count doubles. The resize helper adopts the new fields before the writer recalculates the index.",
+          "hash": "be6be2568258b765a37c9393e4027536e8effdbcd2431b4b28da5214f7cf95dd",
+          "lines": "50-55, 70-93, 100-107, 165-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-insert-resize-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "An absent key passes the membership gate and the final list write creates the binding.",
+          "hash": "b3f114b75f50c42313c4a8195df8f9ae07834095f25a2508ac9fe1735f799347",
+          "lines": "114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Keep the old destination when inserting the next label after reaching forty.",
+      "conclusion": "supported",
+      "id": "p3-chain-insert-resize",
+      "result": "The stale index control fails at directed step 46. The correct destination differs from the initial one.",
+      "sha256": "7eae544a6794d5256430f68db225bdbd4a68031c065d2564a0e26321304fc875"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-upsert-map-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The null branch delegates and exits. A non-null write reaches the chain for either membership result.",
+          "hash": "29769ff2e355793a2df2d7747dc82340a22648fcaa94b8f4c5d846c6a08f4a88",
+          "lines": "19-28, 100-107, 155-183, 192-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-upsert-map-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "A hit changes the value in place. A miss creates a node. Deletion can remove a former binding.",
+          "hash": "33b0b73a53f18e50e84f1e2e6bf3bbc067fa4d3927b22de7456177f6e71fd9bb",
+          "lines": "64-79, 114-134, 146-161, 170-185",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Try an equal label under a different tag, a new label, and a null update of either.",
+      "conclusion": "supported",
+      "id": "p3-chain-upsert-map",
+      "result": "Updates retain the first tag and null writes have the logical effect of deletion, including misses.",
+      "sha256": "bb9301c9e670252550a80bc057ba1f7b957076ad79637d7429cc227a71bd90a3"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-upsert-occupancy-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Only the absent branch increments the table field, after the optional growth call and before the list write.",
+          "hash": "0c9d11279605df3588b5c4eeba6a6766b5998f5fa9388cdff1b6a2941c335356",
+          "lines": "50-55, 109-116, 165-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-upsert-occupancy-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "On a hit the early return bypasses the increment. A fresh node increases the list count.",
+          "hash": "53457e1e533e44a7395bec69f6e4996dcedd417d690b90df64b8bf72906afc20",
+          "lines": "64-79, 87-94, 114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare a hit at the threshold with the next absent key. Suppress the table increment as a control.",
+      "conclusion": "supported",
+      "id": "p3-chain-upsert-occupancy",
+      "result": "The suppressed increment is detected on the first insertion. The replacement at threshold preserves both sizes.",
+      "sha256": "24d5484282e26a55c1e375a1f4b07e1a80074494fe78a11159934c5eb65aa79f"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-upsert-resize-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The growth condition is nested under absence. Null is handled separately by the deletion routine, including a possible shrink.",
+          "hash": "b809f549b811b89a16bf4cd69ef9ec8794e3b2f4be567f751c72bdc29cf52469",
+          "lines": "50-55, 165-183, 192-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-upsert-resize-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The membership test reports the prior non-null value as present and the replacement branch exits after changing it.",
+          "hash": "c44961e007369de5a191ba9ee21ef213c2218a7bfda5d5781f907d4e23d7721e",
+          "lines": "114-134, 146-161",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Test the immediate parent revision's strategy of growing even for a threshold replacement.",
+      "conclusion": "supported",
+      "id": "p3-chain-upsert-resize",
+      "result": "The old strategy changes state at directed step 41. A null write can instead shrink, as at step 166.",
+      "sha256": "0b332b8b5a3a33a65b825e9be640a88f531431102a3131255959a09a7556ac73"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-map-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "A failed membership test returns before chain deletion. On success the selected list receives the key.",
+          "hash": "8db84d20c54daf4ab6606ba29f36ef83d58086567850c8280b121fbff28e4537",
+          "lines": "100-107, 185-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-map-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Membership and recursive unlinking use the same equality direction and matching criterion.",
+          "hash": "6bde344168886afb5dafc6246b1ead5873f24c673c016f39960064558590262a",
+          "lines": "114-134, 170-185",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare an absent key with a key behind another label. Model a miss that still calls unlink.",
+      "conclusion": "supported",
+      "id": "p3-chain-delete-map",
+      "result": "The late-miss control fails at directed step 42. A plain mapping comparison would miss the extra call.",
+      "sha256": "ef18c282309bf7cf4e6bdd02ed78e08919cd27281927cca3a65427d4bbd6a604"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-cleanup-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The chain deletion finishes before the table considers shrinkage.",
+          "hash": "ad53280223c424b44be86f6085e2488b39a59f93fd75a8c4ed82207bbae5124a",
+          "lines": "50-55, 192-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-cleanup-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The matching frame returns the next link. Either the public head or the predecessor's next field receives it. Earlier frames keep their node.",
+          "hash": "777ed939e0b44482b6bde07020388bc315319dcb0747597982a7066625eeaede",
+          "lines": "64-79, 170-185",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Check head, interior and tail removal. Compare the surviving tuple against its old order before any optional rebuild.",
+      "conclusion": "supported",
+      "id": "p3-chain-delete-cleanup",
+      "result": "Each location was reached. The explicit recursion in the helper establishes the link assignments. The tuple model checks their intended effect.",
+      "sha256": "1540d778fe5da356d593859054b2bd6571a84a16687363027ad3ec4ea666a19a"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-occupancy-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The guard bypasses both count changes on a miss. On a hit the table decrements only after chain deletion returns.",
+          "hash": "c0562eba8c60b8acab9dadb57cd2acd00a89f9da71f22a8e4d63dd656fca26e8",
+          "lines": "50-55, 109-116, 192-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-occupancy-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Only the matching recursive frame decrements the chain field. Returning the suffix precludes a second decrement.",
+          "hash": "29935dc7c32f0657319354bb27b3f4f2bfb63ff2e96128d7c3fe693f3db0b36a",
+          "lines": "64-66, 87-94, 114-134, 170-185",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare misses, removal of an interior node and a removal followed by a redistribution.",
+      "conclusion": "supported",
+      "id": "p3-chain-delete-occupancy",
+      "result": "The selected old chain loses one binding on a hit. A rebuilt chain with the same numeric index can have different contents.",
+      "sha256": "5309079f6025e5ee002d11e7a700b29703c5367a5905087dc45483cc7828b544"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-resize-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The default floor is four. The reduction test follows the decrement and uses an inclusive comparison to twice the current width.",
+          "hash": "cfb7e383eccffbe899c4848a45f180dfe68659d84c3dfc5a81b7dcc5cfc3e50a",
+          "lines": "50-55, 61-79, 109-116, 192-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-delete-resize-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The chain test supplies the successful membership path and the deletion completes before returning.",
+          "hash": "eba61620c1612206a5e4430ba031b44b29beb20cf3e3af400af996b88e64d259",
+          "lines": "114-134, 170-185",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Compare post-removal counts just above and at the boundary. Substitute a strict comparison and test the minimum width.",
+      "conclusion": "supported",
+      "id": "p3-chain-delete-resize",
+      "result": "Strict comparison diverges at directed step 148. Removal at width four does not halve again.",
+      "sha256": "65fe34cda4873e35620cf97833b83be206edf37e769f3b9a9104965668065a34"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-map-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The outer loop spans the old array and the inner loop retrieves the old value before putting it into a separate destination. Call sites fix the transfer phase.",
+          "hash": "0c50596e22b0bc8cf05ef4301773b9a2918507931c793cfc6c8a62e44ad1b4ad",
+          "lines": "50-55, 70-93, 100-107, 165-183, 192-202",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-map-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Key enumeration covers the old list and lookup recovers its associated non-null value. Replacement uses ordinary list insertion.",
+          "hash": "950d53fab64fdc2afdcb358d2a942eb3d97f3a8d37d97a0d5bb4cab3cd611211",
+          "lines": "64-79, 114-134, 146-161, 170-185, 188-200",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-map-queue",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Linking each queued item once and advancing one link per iterator step covers exactly the enumerated keys.",
+          "hash": "045d0f0803daab02d492f177ca2b405c55f9c21adc6e5ac0c471d2b13d124ab6",
+          "lines": "42-69, 96-104, 140-162",
+          "outcome": "supports",
+          "source": {
+            "id": "p6-queue",
+            "kind": "source",
+            "revision": 2
+          }
+        }
+      ],
+      "challenge": "Drop one transferred pair and check growth before insertion and shrink after deletion.",
+      "conclusion": "supported",
+      "id": "p3-chain-rebuild-map",
+      "result": "The lost-pair alternative fails at step 46. Every logical association survives both growths and both contractions unless explicitly removed.",
+      "sha256": "41d47217b7b2c10868aa57f54b7cf74692514aa87756ca3d7115b064010c93bf"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-occupancy-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The fresh table starts empty and uses the ordinary new-key increment during transfer. The caller takes its count after both loops.",
+          "hash": "7eeec4032a5febb9bb7b52116105a468797d2276d3dadef23229afb4d51a41a3",
+          "lines": "50-55, 58-93, 109-116, 165-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-occupancy-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "A new chain starts empty. Distinct live entries take the absent path once each as the enumerated keys arrive.",
+          "hash": "e51a24fd2e699e3c95c05403cc875a15d4f79a4ee390eb59542dcf427d4a2c0e",
+          "lines": "64-85, 114-134, 146-161, 195-200",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-occupancy-queue",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Enqueue links each occurrence once. Iteration advances once per returned entry through the terminating null link.",
+          "hash": "a92412958a27cea5c74b623bde17a7fd153812137c6bdefb14c45a815956f86e",
+          "lines": "42-69, 96-104, 140-162",
+          "outcome": "supports",
+          "source": {
+            "id": "p6-queue",
+            "kind": "source",
+            "revision": 2
+          }
+        }
+      ],
+      "challenge": "Check the copied count against a separately maintained dictionary before and after both directions of resize.",
+      "conclusion": "supported",
+      "id": "p3-chain-rebuild-occupancy",
+      "result": "The four boundary transitions leave 41, 81, 32 and 16 pairs after the enclosing calls. The first two replacement counts precede the pending new pair.",
+      "sha256": "217382df887c36586c27fedfaf82005f8d7d6598d5667dd1be0971d6bd109845"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-resize-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The constructor allocates an array at the requested size and installs separately created chains. The original fields are assigned only after traversal.",
+          "hash": "ae46357005a4e590e0e41472b30947b49ead03773ecff993169d59b18f6cd8a0",
+          "lines": "50-55, 65-93",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-resize-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The no-argument constructor initializes an empty structure with ordinary Java defaults for the count and head.",
+          "hash": "5190d7c4527546b0a4c8949f242d90b40007a309ecdd8a6a22087cb09557cde0",
+          "lines": "64-85",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        }
+      ],
+      "challenge": "Look for in-place overwrite or exposure of a partly copied array, including the case of empty source chains.",
+      "conclusion": "supported",
+      "id": "p3-chain-rebuild-resize",
+      "result": "The field writes are textually after the transfer loops. The snapshot model also retains a distinct destination until transfer completes.",
+      "sha256": "71834c0476bc746fe5e51f410f6db357c6c28e41400ebcf7ce3b48a139df6094"
+    },
+    {
+      "assessments": [
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-collisions-table",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The destination writer uses its own current width, so an old chain number is not reused as a permanent address.",
+          "hash": "1866ad0cffe24deb037525b4a25d5a74fe3e57eddaa684b9766e3c7a65c5e9a5",
+          "lines": "50-55, 70-93, 100-107, 165-183",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-table",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-collisions-list",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "Enumeration and equality-based insertion preserve separate nodes for unequal entries despite a shared destination.",
+          "hash": "1c3958ecf62bf9516f40eb29e802042ccd7ad45694201a3fb5359b9f399bbe14",
+          "lines": "64-79, 114-134, 146-161, 195-200",
+          "outcome": "supports",
+          "source": {
+            "id": "p3-chain-list",
+            "kind": "source",
+            "revision": 1
+          }
+        },
+        {
+          "checks": {
+            "applicability": "pass",
+            "authenticity": "pass",
+            "contradiction": "pass",
+            "integrity": "pass",
+            "interpretation": "pass",
+            "relevance": "pass"
+          },
+          "dependency": {
+            "id": "p3-chain-rebuild-collisions-queue",
+            "kind": "dependency",
+            "revision": 1
+          },
+          "finding": "The iterator passes through the queued key objects individually without deduplicating labels.",
+          "hash": "99af9f9169fd0628f9f02acd305f7cdfbe1b163f76c353158d1f1fff1b176128",
+          "lines": "42-69, 96-104, 140-162",
+          "outcome": "supports",
+          "source": {
+            "id": "p6-queue",
+            "kind": "source",
+            "revision": 2
+          }
+        }
+      ],
+      "challenge": "Test changed indices and repeated destinations on each resize, including merging groups during a shrink.",
+      "conclusion": "supported",
+      "id": "p3-chain-rebuild-collisions",
+      "result": "At least seven surviving labels change index at each boundary. Every resulting table contains some chain with multiple keys and all labels remain distinct.",
+      "sha256": "a84a26c78b8621aa0af22faf4ff8c333958d2d6a7591913e6e823b58505f56f4"
+    }
+  ],
+  "holds": [],
+  "model": "GPT-6",
+  "model_sha256": "18f8b939b91a93b2f12421270b60e8e16bcb971673a866f15686eba29fca243f",
+  "plan": {
+    "authorities": "Pinned author Java listings, helper and Queue. Verify by connector and GitHub GET with Git object identity and byte digest. Compare publication, surrounding revisions, errata and Java semantics as context. Metadata and citations only. Never execute or copy author code to disk.",
+    "cutoff": "2026-12-30 UTC inclusive for discovery. Inspections later.",
+    "digest": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+    "exec": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+    "method": "Recheck each binding, record all six findings. Freeze first reading and independent bounded model before using rationale. Compare every prefix over small sets of put, null, delete and lookup with ordinary dict, plus directed growth and shrink histories, negative controls for threshold and ordering. Require zero mismatches for model, discriminating controls, correct line support and no unresolved conflict. Retain failures. No selective retry.",
+    "outputs": "Separate SCES verification records with receipts and artifacts/p3-chain (including reproduction, limitations and first observations). Provisional only.",
+    "pin": "ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+    "policy": "ab26f278422772f2d9e5d4dd016407d14372a710",
+    "predicate": "operation-contract",
+    "q": "3ea9e4a453cb96d7bb86b892cd8f0ced59e5038ef79ecc65ef05e3dbd99ff4dc",
+    "scope": "19 of 60 questions, six operations, algs4-separate-chain-map-ad3d5c4 only. Conditions, limits and revalidation triggers in digest-bound candidate statements.",
+    "start": "2026-12-31 10:26:18 UTC",
+    "subject": "add1df4a9f92554bec590eeeaaed26d1",
+    "target": "0d88a3fc37b1e51aee5322b1a7c94cd1e0499fbf",
+    "targeted": "First equal versus full traversal. Update before or after growth, null write, miss against shrink guard, head/interior/tail unlink. Verify queue transfer, count and spacing boundaries. No performance claims.",
+    "task": "AI-1 P3 independent descriptive review. software-commons/algorithm-index 1.0.0 research only",
+    "unknown": "Changed listing, broken equals contract, allocation and resource errors, unsupported transfer behavior, other variants. Scope excludes failure recovery and bounds. Review upon any change or material counterexample."
+  },
+  "publication": [
+    {
+      "bytes": 115766,
+      "finish": "2026-12-31T10:28:12.092860+00:00",
+      "landed": "https://algs4.cs.princeton.edu/code/",
+      "last_modified": null,
+      "sha256": "d0c0d91b76a2d15472cca8b59e35df02e053eb3685bc54fee82fbeb785774cd9",
+      "start": "2026-12-31T10:28:11.721564+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/code/"
+    },
+    {
+      "bytes": 44481,
+      "finish": "2026-12-31T10:28:12.252922+00:00",
+      "landed": "https://algs4.cs.princeton.edu/34hash/SeparateChainingHashST.java.html",
+      "last_modified": "Sun, 20 Dec 2026 16:49:15 GMT",
+      "sha256": "3e1caa1668740d0b728eca775703c1465f0628cba4a2073bbad11296207045ab",
+      "start": "2026-12-31T10:28:12.113981+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/34hash/SeparateChainingHashST.java.html"
+    },
+    {
+      "bytes": 24527,
+      "finish": "2026-12-31T10:28:12.409451+00:00",
+      "landed": "https://algs4.cs.princeton.edu/34hash/SeparateChainingLiteHashST.java.html",
+      "last_modified": "Thu, 10 Dec 2026 00:11:30 GMT",
+      "sha256": "14a76256b2e30d498c35ddf4d9bae1a9d3ab26d2bdfe3a8754a8db0f9561c111",
+      "start": "2026-12-31T10:28:12.259640+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/34hash/SeparateChainingLiteHashST.java.html"
+    },
+    {
+      "bytes": 10383,
+      "finish": "2026-12-31T10:28:12.509942+00:00",
+      "landed": "https://algs4.cs.princeton.edu/errata/",
+      "last_modified": null,
+      "sha256": "3196143c3419a08f41fd1a0d1b58c2a3abd39b6a46e9373776812a92337b1530",
+      "start": "2026-12-31T10:28:12.412299+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/errata/"
+    },
+    {
+      "bytes": 36773,
+      "finish": "2026-12-31T10:28:12.628062+00:00",
+      "landed": "https://algs4.cs.princeton.edu/31elementary/SequentialSearchST.java.html",
+      "last_modified": "Sun, 20 Dec 2026 16:49:12 GMT",
+      "sha256": "3c6dce70c7f8bde43104248df16a8d5fc465a35caa56212f99f128b6b852f42f",
+      "start": "2026-12-31T10:28:12.512457+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/31elementary/SequentialSearchST.java.html"
+    },
+    {
+      "bytes": 28261,
+      "finish": "2026-12-31T10:28:12.751347+00:00",
+      "landed": "https://algs4.cs.princeton.edu/13stacks/Queue.java.html",
+      "last_modified": "Thu, 09 Feb 2023 00:58:33 GMT",
+      "sha256": "acb96ea4f244e68e79db6a8efd3c4f0823afc0170f5d96826c25afd9b5686170",
+      "start": "2026-12-31T10:28:12.631154+00:00",
+      "status": 200,
+      "tool": "Python urllib GET",
+      "url": "https://algs4.cs.princeton.edu/13stacks/Queue.java.html"
+    }
+  ],
+  "sealed_at": "2026-12-31T10:31:35.574154+00:00",
+  "six_checks": [
+    "Authenticity. The Princeton code page links the repository at HTML line 1852 and names the three classes at 420, 644 and 668. The author README at the pinned commit lines 4\u201310 links back. The public repository, commit, package, class names and authorship agree. This is one lineage.",
+    "Integrity. Connector file identity agrees with the Git object ID recomputed from the decoded bytes of each GET response. Each whole-file SHA-256 matches the candidate. The Git dates predate the discovery cutoff. The queue did not have to change in the selected commit. Its path resolves there. No source listing retained.",
+    "Relevance. For each dependency the named range contributes the indicated branch, representation, constructor or iterator. Multiple roles are complementary and no single helper describes the entire behavior.",
+    "Interpretation. Read executable paths, guards, intervening returns and field writes together. Java SE 17 JLS 4.12.5 and 14.14.2 check field defaults and enhanced iteration. Object.equals and hashCode and Math.floorMod(int,int) clarify ordinary Java semantics. These are context checks only.",
+    "Applicability. Only the named single-threaded default-constructor variant and its unmodified helpers, successful operations with total, stable Java key equality and consistent routing. Resource exhaustion, failed calls, invalid keys and other constructors remain outside. No set, cost, order, probability or general sequence claim.",
+    "Contradiction. The printing correction, historical branch ordering and Lite controls differ as described below. None controls the pinned source. Trigger a new review for revised source bytes, rights or applicability, contrary examples or a correction."
+  ],
+  "status": "First reading before access to research reasoning. Same-model independent execution, not corroboration or publication approval.",
+  "transfer": "Additional check against nested growth. From width m starting at four, successful single insertions can first meet the growth test at 10m pairs. The transfer to 2m has at most 10m pairs, below its threshold 20m. A shrink after deletion has at most 2m survivors for width m/2, below 5m. Successful operations preserve the prerequisite by the guards. Valid reachable widths stay powers of two under the stated arithmetic limit. This explains why the rebuild does not reenter growth in these cases."
+}

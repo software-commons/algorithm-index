@@ -71,8 +71,8 @@ class ImpactTests(TestCase):
 
     def test_real_inventory_replay_without_qualification(self):
         data = snapshot()
-        self.assertEqual(len(data["questions"]), 44)
-        self.assertEqual(len(data["nodes"]), 56)
+        self.assertEqual(len(data["questions"]), 63)
+        self.assertEqual(len(data["nodes"]), 78)
         key = "source/key-count--1"
         revised = dict(event(key, "revised"), successor="source/key-count--2", sha256="b" * 64)
         old = request(data, [revised], T0)
@@ -81,10 +81,10 @@ class ImpactTests(TestCase):
         result = impact(request(data, [revised]))
         self.assertEqual(len(result["withheld"]), 6)
         self.assertTrue(all(answer.startswith("claim/count-reverse-") for answer in result["withheld"].values()))
-        self.assertEqual(len(result["unchanged"]), 38)
+        self.assertEqual(len(result["unchanged"]), 57)
         self.assertIsNone(result["qualification"])
         single = impact(request(data, [event("claim/count-reverse-comparisons--1")]))
-        self.assertEqual(len(single["unchanged"]), 43)
+        self.assertEqual(len(single["unchanged"]), 62)
         self.assertEqual(historical, encode(impact(parse(encode(old)))))
 
     def test_ring_source_does_not_withdraw_the_traversal_queue(self):
@@ -97,13 +97,31 @@ class ImpactTests(TestCase):
         ring = event("source/p1-ring--1")
         result = impact(request(data, [ring]))
         self.assertEqual(set(result["withheld"].values()), affected)
-        self.assertEqual(len(result["unchanged"]), 34)
+        self.assertEqual(len(result["unchanged"]), 53)
         self.assertIsNone(result["qualification"])
         frontiers = {f"claim/p6-ms-{v}-frontier--1" for v in ("d", "u")}
         self.assertTrue(frontiers <= set(result["unchanged"].values()))
         combined = impact(request(data, [ring, event("source/p6-queue--1")]))
         self.assertEqual(set(combined["withheld"].values()), affected | frontiers)
-        self.assertEqual(len(combined["unchanged"]), 32)
+        self.assertEqual(len(combined["unchanged"]), 51)
+
+    def test_chain_and_traversal_have_distinct_queue_dependencies(self):
+        data = snapshot()
+        rebuild = {f"claim/p3-chain-rebuild-{key}--1"
+                   for key in ("map", "occupancy", "collisions")}
+        frontiers = {f"claim/p6-ms-{v}-frontier--1" for v in ("d", "u")}
+        chain = {c for c in data["questions"].values() if c.startswith("claim/p3-chain-")}
+        self.assertEqual(len(chain), 19)
+        sources = {"p3-chain-table--1": chain, "p3-chain-list--1": chain,
+                   "p6-queue--1": frontiers, "p6-queue--2": rebuild}
+        for bits in range(1, 1 << len(sources)):
+            selected = [s for i, s in enumerate(sources) if bits & (1 << i)]
+            removed = set().union(*(sources[s] for s in selected))
+            events = [event("source/" + s) for s in selected]
+            result = impact(request(data, events))
+            self.assertEqual(set(result["withheld"].values()), removed)
+            self.assertEqual(set(result["unchanged"].values()), set(data["questions"].values()) - removed)
+            self.assertIsNone(result["qualification"])
 
     def test_graph_scope_and_withdrawal(self):
         data = snapshot()
@@ -117,7 +135,7 @@ class ImpactTests(TestCase):
         sources = {"p6-ms-d": groups["d"], "p6-digraph": groups["d"],
                    "p6-ms-u": groups["u"], "p6-graph": groups["u"], "p6-queue": frontiers}
         original = set(data["questions"].values()) - groups["d"] - groups["u"]
-        self.assertEqual(len(original), 36)
+        self.assertEqual(len(original), 55)
         for bits in range(1, 1 << len(sources)):
             selected = [s for i, s in enumerate(sources) if bits & (1 << i)]
             expected = set().union(*(sources[s] for s in selected))
