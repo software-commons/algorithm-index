@@ -25,6 +25,13 @@ and undirected adjacency lists at an exact author revision. Inspect root
 selection, initial distances, neighbor scheduling and edge direction.
 Recheck those conditions before comparing traces or other editions.
 
+## Can the same visit order hide a different tree?
+
+The [local DFS experiment](research/dfs-frames.md) compares saving a
+neighbor iterator with scheduling every available neighbor at once.
+Follow a three-edge example or replay the bounded comparison offline.
+This provisional exercise supplies no reviewed registry answers.
+
 ## Build a development kit
 
 Use separate clean exports of [the pinned policy](https://github.com/software-commons/.github/tree/ab26f278422772f2d9e5d4dd016407d14372a710)
