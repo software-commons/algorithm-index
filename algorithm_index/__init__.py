@@ -1,7 +1,7 @@
 """Offline reader for Algorithm Index research packages."""
 from commons_engine import DataError, Engine, UnsupportedOperation, VERSION, digest, parse
 
-VERSION_ADAPTER = "1.0.0-research.1"
+VERSION_ADAPTER = "1.0.0-research.2"
 
 
 def open_index(path, expected=None):

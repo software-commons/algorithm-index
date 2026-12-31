@@ -25,6 +25,10 @@ and undirected adjacency lists at an exact author revision. Inspect root
 selection, initial distances, neighbor scheduling and edge direction.
 Recheck those conditions before comparing traces or other editions.
 
+The two frontier answers share a queue source. [Try a withdrawal](OFFLINE.md#simulate-a-source-withdrawal)
+to see which answers depend on it and which remain available. Each
+simulation leaves the original research archive intact.
+
 ## Can the same visit order hide a different tree?
 
 The [local DFS experiment](research/dfs-frames.md) compares saving a

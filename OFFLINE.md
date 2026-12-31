@@ -62,3 +62,43 @@ registry/candidates for the original research population. Unresolved
 questions and excluded leads remain outside the searchable claims.
 The source digest covers the projected records and attachment inventory.
 The package never imports code from these files.
+
+## Simulate a source withdrawal
+
+Which traversal answers would lose support if the queue listing were
+unavailable? For the example below, first check that the kit and the
+knowledge digest from discovery match the intended research snapshot.
+Use the original knowledge digest with `--digest` and the exact source
+revision from `sces/records/source` with `--without-source`.
+
+```sh
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"traverse","dimension":"frontier"}}' --digest b83f2130c44605f73cd5a532f99118caec9ab3f44efd0c2791cdd38848429cf9 --without-source p6-queue--1
+python -B -m algorithm_index research.zip '{"operation":"filter","inputs":{"operation":"traverse","dimension":"frontier"}}'
+```
+
+In the simulation, `affected` identifies both frontier claims and their
+queue citations. The two claims move from `matched` to `unresolved` in
+`answer.result.value`. Other traversal claims keep their support. The
+second command uses the unchanged archive and finds both matches again.
+Try `p6-digraph--1` instead to keep only the undirected frontier match.
+Repeat the option with different revisions to inspect combined effects.
+One claim can have several reasons. A discovery-only source can affect
+zero claims.
+
+The adapter treats every recorded direct support as necessary for this
+exercise. It checks the dependency list against both inspection records.
+Use a research projection with one supported disposition per claim,
+direct sources and no premise links. More complex histories, disputes,
+derivations and alternative support require separate assessment. Shared
+authorship alone does not remove other source revisions.
+
+`affected` covers the whole projection. If an affected claim is requested
+directly by lookup, comparison or premise traversal, `blocked` identifies
+it and `answer` is null. Search still lists archival IDs. Filters can
+return available matches even when other rows remain unresolved. The
+outer `replay` object includes the original digest, sorted omissions and
+request. To reproduce the simulation in Python, call
+`algorithm_index.withdrawal.simulate(path, **run["replay"])` after importing
+that module. Keep this outer record with the answer. The simulation has
+its own in-memory edition and no approval. It neither records a real
+withdrawal nor establishes current validity.

@@ -8,9 +8,10 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from commons_engine import DataError, Engine, encode, parse, read_package
+from commons_engine import DataError, Engine, digest, encode, package_bytes, parse, read_package
 
 from algorithm_index import open_index, query
+from algorithm_index.withdrawal import simulate
 from tools.projection import project
 from tools.replay import replay
 
@@ -105,6 +106,101 @@ class Offline(unittest.TestCase):
         for invalid in [0, None, False, [], {}]:
             self.cli(encode(dict(operation="lookup", inputs=dict(id=invalid))), 1)
 
+    def scenario(self, sources, operation, /, **inputs):
+        return simulate(self.path, dict(operation=operation, inputs=inputs),
+                        expected=self.engine.identity["sha256"], without_sources=sources)
+
+    def test_source_removal_splits_the_frontier_filter(self):
+        args = dict(operation="traverse", dimension="frontier")
+        both = ["p6-ms-d-frontier--1", "p6-ms-u-frontier--1"]
+        before = self.ask("filter", **args)
+        self.assertEqual(before["result"]["value"]["matched"], both)
+        run = self.scenario(["p6-digraph--1"], "filter", **args)
+        projected = run["answer"]
+        self.assertEqual(projected["result"]["value"]["matched"], both[1:])
+        self.assertEqual(projected["result"]["value"]["unresolved"], sorted(run["affected"]))
+        self.assertEqual(projected["details"], before["details"][1:])
+        self.assertEqual(projected["result"]["status"], "unresolved")
+        self.assertEqual(run["qualification"], "unqualified")
+        self.assertNotEqual(projected["result"]["identity"]["sha256"], run["base"]["sha256"])
+        self.assertEqual(run, simulate(self.path, **run["replay"]))
+        self.assertEqual(before, self.ask("filter", **args))
+
+    def test_overlap_and_discovery(self):
+        sources = ["p6-queue--1", "p6-ms-d--1"]
+        run = self.scenario(sources, "search", query="p6-ms")
+        self.assertEqual(run, self.scenario(sources[::-1], "search", query="p6-ms"))
+        self.assertEqual(len(run["affected"]), 5)
+        self.assertEqual(len(run["answer"]["result"]["value"]), 8)
+        self.assertEqual(run["answer"]["result"]["status"], "unresolved")
+        reasons = run["affected"]["p6-ms-d-frontier--1"]
+        self.assertEqual(sorted(item["source"] for item in reasons), sorted(sources))
+        self.assertTrue(all(item["locator"] and item["dependency"] for item in reasons))
+        control = self.scenario(["array-cornell--1"], "lookup", id="doubling-call")
+        self.assertEqual(control["affected"], {})
+        self.assertEqual(control["answer"]["details"], self.ask("lookup", id="doubling-call")["details"])
+
+    def test_withheld_direct_answers_and_costs(self):
+        key = "lb-forward-comparisons"
+        for op, inputs in (("lookup", dict(id=key)), ("premises", dict(id=key)),
+                           ("compare", dict(left=key, right=key))):
+            run = self.scenario(["binary-draft--1"], op, **inputs)
+            self.assertEqual(run["blocked"], [key + "--1"])
+            self.assertIsNone(run["answer"])
+        with self.assertRaisesRegex(DataError, "incompatible model"):
+            self.scenario(["binary-draft--1"], "compare", left=key, right="lb-index-comparisons")
+        args = dict(operation="search", resource="comparisons", model="random-access",
+                    quantifier="worst-case", regime="single-search")
+        run = self.scenario(["binary-draft--1"], "guarantees", **args)
+        self.assertEqual(len(run["affected"]), 6)
+        self.assertEqual(run["answer"]["result"]["value"]["unresolved"], sorted(run["affected"]))
+        self.assertEqual(run["answer"]["result"]["value"]["matched"], [])
+        self.assertEqual(run["answer"]["details"], [])
+        other = self.scenario(["p6-queue--1"], "guarantees", **args)
+        self.assertEqual(other["answer"]["details"], self.ask("guarantees", **args)["details"])
+
+    def test_remove_every_source(self):
+        sources = [Path(path).stem for path in self.files if path.startswith("sces/records/source/")]
+        claims = {Path(path).stem for path in self.files if path.startswith("sces/records/claim/")}
+        dependencies = {Path(path).stem for path in self.files if path.startswith("sces/records/dependency/")}
+        run = self.scenario(sources, "filter", operation="traverse", dimension="direction")
+        self.assertEqual(set(run["affected"]), claims)
+        self.assertEqual({reason["dependency"] for reasons in run["affected"].values()
+                          for reason in reasons}, dependencies)
+        self.assertEqual(run["answer"]["result"]["value"],
+                         dict(matched=[], excluded=[], unresolved=sorted(claims)))
+
+    def test_simulation_requires_distinct_exact_revisions_and_pin(self):
+        for sources in (None, [], "p6-queue--1", ["p6-queue"], ["p6-queue--2"], [[]],
+                        ["p6-queue--1", "p6-queue--1"], ["p6-queue--1", "missing--1"]):
+            with self.subTest(sources=sources), self.assertRaises(DataError):
+                self.scenario(sources, "search", query="frontier")
+        for pin in (None, "0" * 64):
+            with self.assertRaises(DataError):
+                simulate(self.path, dict(operation="search", inputs=dict(query="frontier")),
+                         expected=pin, without_sources=["p6-queue--1"])
+
+    def test_removal_rejects_changed_dependencies_even_with_new_digest(self):
+        name = "sces/records/dependency/p6-ms-d-frontier-queue--1.json"
+        original = parse(self.files[name])
+        other = dict(original["basis"], id="p6-graph")
+        altered = self.path.with_name("changed-support.zip")
+        for change in (None, dict(basis=other), dict(relation="premise")):
+            files = dict(self.files)
+            if change is None:
+                del files[name]
+            else:
+                files[name] = encode(original | change)
+            doc = read_package(self.path)
+            doc["attachments"] = {key: digest(data) for key, data in files.items()}
+            doc["source"] = digest(encode([doc["records"], doc["attachments"]]))
+            doc["edition"] = "1.0.0-research." + doc["source"][:16]
+            altered.write_bytes(package_bytes(doc, files))
+            with self.subTest(change=change), self.assertRaisesRegex(
+                    DataError, "inspection records|direct source support"):
+                simulate(altered, dict(operation="search", inputs=dict(query="frontier")),
+                         expected=digest(encode(doc)), without_sources=["p6-queue--1"])
+
 
 class ResearchKit(unittest.TestCase):
     def test_replay_checks_against_checkout(self):
@@ -116,7 +212,8 @@ class ResearchKit(unittest.TestCase):
         for path in parse((root / "tools/reader-files.json").read_bytes()):
             members[path if "/" in path else "commons_engine/" + path] = (reader / path).read_bytes()
         for path in ("LICENSE", "LICENSE-DATA", "NOTICE", "OFFLINE.md",
-                     "algorithm_index/__init__.py", "algorithm_index/__main__.py"):
+                     "algorithm_index/__init__.py", "algorithm_index/__main__.py",
+                     "algorithm_index/withdrawal.py"):
             members[path] = (root / path).read_bytes().replace(b"\r\n", b"\n")
         members["research.zip"] = project()
 
@@ -131,7 +228,8 @@ class ResearchKit(unittest.TestCase):
             return result
 
         replay(bundle(members))
-        for name in ("LICENSE", "LICENSE-DATA", "NOTICE", "commons_engine/NOTICE", "research.zip"):
+        for name in ("LICENSE", "LICENSE-DATA", "NOTICE", "commons_engine/NOTICE",
+                     "algorithm_index/withdrawal.py", "research.zip"):
             altered = dict(members)
             altered[name] += b" "
             with self.subTest(changed=name), self.assertRaisesRegex(ValueError, "incorrect kit checksums"):

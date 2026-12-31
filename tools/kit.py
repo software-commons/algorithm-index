@@ -27,7 +27,8 @@ def build(policy):
     if commons_engine.VERSION != "1.1.1":
         raise ValueError("unexpected reader version")
     check(policy)
-    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py", "OFFLINE.md", *KIT_TERMS):
+    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py",
+                 "algorithm_index/withdrawal.py", "OFFLINE.md", *KIT_TERMS):
         entries[name] = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
     entries["research.zip"] = project()
     entries["SHA256SUMS"] = "".join(f"{checksum(data)}  {name}\n"
