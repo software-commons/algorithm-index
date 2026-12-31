@@ -74,6 +74,34 @@ class LedgerTests(TestCase):
         with self.assertRaises(ValueError):
             parse(b'{"cost":NaN}')
 
+    def test_ambiguous_save_and_replay_options(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            with ZipFile(BytesIO(self.archive)) as z:
+                z.extractall(root)
+            request = "requests/09-withdrawal.json"
+            receipt = "receipts/09-withdrawal.json"
+            pin = sha256((root / receipt).read_bytes()).hexdigest()
+            for args in (["run", request, "--save", "a", "--save=b"],
+                         ["run", request, "--save=a", "--save", "a"],
+                         ["run", request, "--sav", "a"],
+                         ["run", request, "--sav=private-example"],
+                         ["--sav", "private-example", "run", request],
+                         ["run", "--help=private-example"],
+                         ["replay", receipt, "--sha256", "0" * 64, "--sha256=" + pin],
+                         ["replay", receipt, "--sha256=" + pin, "--sha256", pin],
+                         ["replay", receipt, "--sha", pin]):
+                with self.subTest(args=args):
+                    result = subprocess.run([sys.executable, "-I", "-S", "traces.pyz", *args],
+                                            cwd=root, capture_output=True, timeout=30)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertIn(b"usage:", result.stderr)
+                    self.assertNotIn(b"private-example", result.stderr)
+                    self.assertFalse((root / "private-example").exists())
+                    self.assertFalse((root / "a").exists() or (root / "b").exists())
+                    self.assertEqual(sha256((root / receipt).read_bytes()).hexdigest(), pin)
+
     def test_standalone(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)

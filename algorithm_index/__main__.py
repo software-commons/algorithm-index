@@ -8,17 +8,31 @@ from . import open_index, query
 from .withdrawal import simulate
 
 
+class _Parser(argparse.ArgumentParser):
+    """Keep request text, paths and pins out of usage errors."""
+
+    def error(self, message):
+        super().error("invalid command arguments (use --help for full option names)")
+
+    def usage_error(self, message):
+        super().error(message)
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument("archive")
     parser.add_argument("request", nargs="?", help="JSON object or - for stdin")
-    parser.add_argument("--digest", help="expected canonical knowledge document SHA-256")
+    parser.add_argument("--digest", action="append", help="expected canonical knowledge document SHA-256")
     parser.add_argument("--without-source", action="append", metavar="ID--REVISION",
                         help="simulate removal of a source, repeatable with --digest and a request")
     args = parser.parse_args()
+    if args.digest is not None:
+        if len(args.digest) != 1:
+            parser.usage_error("supply --digest only once")
+        args.digest = args.digest[0]
     try:
         if args.without_source and args.request is None:
-            parser.error("--without-source requires a request")
+            parser.usage_error("--without-source requires a request")
         if not args.without_source:
             engine, files = open_index(args.archive, args.digest)
         if args.request is None:
