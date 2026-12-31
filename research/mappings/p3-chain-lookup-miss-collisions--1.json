@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "59ffb814c4bf1430690e66bcc1a5e1c2fabf0609a6f25a8c6cbf36d280935082",
+  "dimension": "collisions",
+  "rationale": "Locates the stopping condition for a miss even when other keys select the same chain."
+}

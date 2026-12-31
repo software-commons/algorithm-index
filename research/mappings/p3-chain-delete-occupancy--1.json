@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "5309079f6025e5ee002d11e7a700b29703c5367a5905087dc45483cc7828b544",
+  "dimension": "occupancy",
+  "rationale": "Ties both live counters to removal of an actual mapping and identifies when the decrements occur."
+}

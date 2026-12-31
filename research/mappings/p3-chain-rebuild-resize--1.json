@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "71834c0476bc746fe5e51f410f6db357c6c28e41400ebcf7ce3b48a139df6094",
+  "dimension": "resize",
+  "rationale": "Separates the allocation of new bucket storage from the point where the old table begins using it."
+}

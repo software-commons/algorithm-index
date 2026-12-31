@@ -47,6 +47,17 @@ leaves 43. The circular queue listing affects ten questions. Withdrawing both qu
 two traversal frontiers, leaving 32 answers unchanged. Run the revision
 tests at the commit corresponding to the snapshot under examination.
 
+## Separate chaining snapshot
+
+Nineteen dictionary questions bring the total to 63 on 15 supporting
+source revisions. Withdrawing the table listing, the list listing or
+both withholds those same 19 answers. The two queue revisions refer to
+the same listing bytes in different roles. Revision 1 affects the two
+traversal frontiers and revision 2 affects three rebuild answers. If
+the listing itself is lost, assess both roles. Their combined removal
+leaves 58 answers unchanged. A withdrawal for one use need not apply
+to the other. The circular queue uses a separate listing.
+
 ## Scope
 
 Replay operates on a graph of revisions, separate from runtime algorithm

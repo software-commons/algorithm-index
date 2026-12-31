@@ -1,0 +1,150 @@
+{
+  "command": "python -I -B oracle.py",
+  "execution": "01a2cba1-e624-7703-984e-68e42ef84a7a",
+  "exit": 0,
+  "finished": "2026-12-31T10:30:15.601816+00:00",
+  "limits": "Independent original Python model only. No Java execution and no proof by enumeration. Logical read combines value and membership. Probes count only the initial modeled scan per operation. Tuple lengths stand for local counts. Actual recursion, queue traversal, simultaneous assignments, numeric semantics and allocation require source inspection. The bounded routing labels use only integer codes 0 through 15. Logical successes use total Java-compatible key equivalence, stable hash codes and normal completion.",
+  "method": "Compare an immutable-tuple chain model with an ordinary dictionary, identity tags, expected probe prefixes and prescribed transition boundaries. Examine all 15-way histories of lengths one through four and one 184-operation history. Check deliberately altered alternatives against the same directed input. Save source as UTF-8 oracle.py and run with assertions enabled. Compare the JSON result structurally.",
+  "result": {
+    "directed": {
+      "delete-miss": 7,
+      "null-writes": 3,
+      "probes": 887,
+      "reads-empty": 2,
+      "reads-hit": 2,
+      "reads-miss": 5,
+      "reads-occupied": 5,
+      "removed-head": 28,
+      "removed-middle": 6,
+      "removed-tail": 50,
+      "replacements": 2,
+      "steps": 184
+    },
+    "first_failure_of_each_mutant": {
+      "append": [
+        "head",
+        2
+      ],
+      "late-miss": [
+        "event",
+        42
+      ],
+      "lost": [
+        "count",
+        46
+      ],
+      "missing-count": [
+        "count",
+        1
+      ],
+      "old-replace": [
+        "replace order",
+        41
+      ],
+      "printing": [
+        "event",
+        33
+      ],
+      "stale": [
+        "head",
+        46
+      ],
+      "strict": [
+        "event",
+        148
+      ]
+    },
+    "histories_by_length": [
+      15,
+      225,
+      3375,
+      50625
+    ],
+    "history_count": 54240,
+    "small": {
+      "delete-miss": 71220,
+      "null-writes": 42618,
+      "probes": 99240,
+      "reads-empty": 24978,
+      "reads-hit": 7008,
+      "reads-miss": 35610,
+      "reads-occupied": 17640,
+      "removed-head": 11760,
+      "removed-middle": 96,
+      "removed-tail": 2160,
+      "replacements": 14016,
+      "steps": 213090
+    },
+    "transitions": [
+      {
+        "action": 0,
+        "events": [
+          "double",
+          "increment",
+          "bind"
+        ],
+        "from_width": 4,
+        "key": 40,
+        "longest": 8,
+        "pairs_after": 41,
+        "pairs_before": 40,
+        "step": 46,
+        "survivors_changing_chain": 17,
+        "to_width": 8
+      },
+      {
+        "action": 0,
+        "events": [
+          "double",
+          "increment",
+          "bind"
+        ],
+        "from_width": 8,
+        "key": 80,
+        "longest": 9,
+        "pairs_after": 81,
+        "pairs_before": 80,
+        "step": 91,
+        "survivors_changing_chain": 43,
+        "to_width": 16
+      },
+      {
+        "action": "del",
+        "events": [
+          "unlink",
+          "decrement",
+          "halve"
+        ],
+        "from_width": 16,
+        "key": 32,
+        "longest": 7,
+        "pairs_after": 32,
+        "pairs_before": 33,
+        "step": 148,
+        "survivors_changing_chain": 9,
+        "to_width": 8
+      },
+      {
+        "action": "null",
+        "events": [
+          "unlink",
+          "decrement",
+          "halve"
+        ],
+        "from_width": 8,
+        "key": 16,
+        "longest": 7,
+        "pairs_after": 16,
+        "pairs_before": 17,
+        "step": 166,
+        "survivors_changing_chain": 7,
+        "to_width": 4
+      }
+    ]
+  },
+  "sha256": "fdb26da16ae183c9d1c8c8c373f73175a282ca64aa1c9afc09774028328b5db3",
+  "source": "\"\"\"Finite logical stress test written for this review, independent of the upstream source.\nNo third party code and no I/O beyond one JSON result on standard output.\n\"\"\"\nfrom itertools import product\nfrom collections import Counter\nimport json\n\n# Logical keys have a label and a replaceable identity tag. Only the label matters.\n# The assigned routing values are small nonnegative integers, so the high-bit\n# contributions vanish. This does not test Java integer operations in general.\ndef route(x, width):\n    digit = 0 if x < 4 else (x // 10 + x % 10) % 16\n    return digit % width\n\ndef read(group, x):\n    seen = []\n    for pair in group:\n        seen.append(pair[0][0])\n        if seen[-1] == x:\n            return seen, pair[1]\n    return seen, None\n\n# Each group is an immutable tuple. Rebuild as a separate snapshot.\ndef reshape(groups, size, flaw):\n    old = [(token, read(group, token[0])[1]) for group in groups for token, _ in group]\n    if flaw == 'lost' and old:\n        old.pop()\n    new = [()] * size\n    for token, value in old:\n        j = route(token[0], size)\n        new[j] = ((token, value),) + new[j]\n    return new\n\ndef step(groups, n, op, x, serial, flaw):\n    width = len(groups)\n    j = route(x, width)\n    bucket = groups[j]\n    probes, v = read(bucket, x)\n    hit = v is not None\n    pos = len(probes)-1\n    event = []\n    if op == 'read':\n        return groups, n, probes, v, hit, event\n    if op in ('del', 'null'):\n        if hit:\n            event.append('unlink')\n            groups[j] = bucket[:pos] + bucket[pos+1:]\n            n -= 1\n            event.append('decrement')\n            if width > 4 and (n < 2*width if flaw == 'strict' else n <= 2*width):\n                event.append('halve')\n                groups = reshape(groups, width//2, flaw)\n        elif flaw == 'late-miss':\n            event.append('unlink')\n    elif hit:\n        if flaw == 'old-replace' and n == width*10:\n            groups = reshape(groups, width*2, flaw)\n            event.append('double')\n        else:\n            groups[j] = bucket[:pos] + ((bucket[pos][0],op),) + bucket[pos+1:]\n            event.append('update')\n    else:\n        if n >= width*(8 if flaw == 'printing' else 10):\n            event.append('double')\n            groups = reshape(groups, width*2, flaw)\n            if flaw != 'stale':\n                j = route(x, len(groups))\n        event.extend(['increment','bind'])\n        n += int(flaw != 'missing-count')\n        entry = (((x,serial),op),)\n        groups[j] = groups[j] + entry if flaw == 'append' else entry + groups[j]\n    return groups, n, probes, v, hit, event\n\ndef run(actions, totals, flaw='clean'):\n    groups, n, kv, tags = [()] * 4, 0, {}, {}\n    checkpoints = []\n    for serial,(op,x) in enumerate(actions,1):\n        width = len(groups)\n        prior = groups[:]\n        i = route(x,width)\n        labels = [t[0] for t,v in groups[i]]\n        want = labels[:labels.index(x)+1] if x in labels else labels\n        expected = []\n        goal = width\n        before = len(kv)\n        groups, n, probes, value, member, event = step(groups, n, op, x, serial, flaw)\n        assert (probes, value, member)==(want,kv.get(x),x in kv), ('read',serial)\n        if op == 'read':\n            totals['reads-hit' if member else 'reads-miss'] += 1\n            totals['reads-empty' if not labels else 'reads-occupied'] += 1\n            assert groups == prior, ('mutating lookup',serial)\n        elif op in ('del','null'):\n            if member:\n                expected = ['unlink','decrement']\n                del kv[x],tags[x]\n                kind = 'head' if labels[0]==x else 'tail' if labels[-1]==x else 'middle'\n                totals['removed-'+kind] += 1\n                if width in (8,16) and len(kv) in (16,32) and width*2==len(kv):\n                    goal = {16:8,8:4}[width]\n                    expected.append('halve')\n                else:\n                    assert [t[0] for t,v in groups[i]]==[k for k in labels if k!=x], ('splice',serial)\n            else:\n                totals['delete-miss'] += 1\n                assert groups == prior, ('changed on miss',serial)\n        else:\n            if member:\n                expected = ['update']\n                totals['replacements'] += 1\n                assert [t[0] for t,v in groups[i]]==labels, ('replace order',serial)\n            else:\n                if (before,width) in ((40,4),(80,8)):\n                    expected.append('double')\n                    goal = {4:8,8:16}[width]\n                expected.extend(['increment','bind'])\n                j = route(x,goal)\n                if len(groups)==goal:\n                    assert groups[j] and groups[j][0][0]==(x,serial), ('head',serial)\n                    if goal==width:\n                        assert groups[j][1:]==prior[i], ('successor',serial)\n                tags[x]=serial\n            kv[x]=op\n        assert (len(groups),event)==(goal,expected), ('event',serial)\n        assert sum(map(len,groups))==n==len(kv), ('count',serial)\n        flattened = {t[0]:(t[1],v) for group in groups for t,v in group}\n        assert flattened=={k:(tags[k],v) for k,v in kv.items()}, ('dictionary',serial)\n        assert all(route(t[0],goal)==j for j,g in enumerate(groups) for t,v in g), ('destination',serial)\n        if width!=goal:\n            moves = sum(route(k,width)!=route(k,goal) for k in kv if k!=x)\n            checkpoints.append(dict(step=serial,action=op,key=x,from_width=width,to_width=goal,\n                pairs_before=before,pairs_after=n,survivors_changing_chain=moves,\n                longest=max(map(len,groups)),events=event))\n            assert moves>0 and max(map(len,groups))>1, ('weak boundary case',serial)\n        totals['steps'] += 1\n        totals['probes'] += len(probes)\n        totals['null-writes'] += int(op=='null')\n    return checkpoints\n\ndef main():\n    if not __debug__:\n        raise RuntimeError('Assertions required')\n    small = Counter()\n    alphabet = tuple(product(('read','del','null',0,1),range(3)))\n    histories = []\n    for length in range(1,5):\n        total = 0\n        for seq in product(alphabet,repeat=length):\n            run(seq,small)\n            total += 1\n        histories.append(total)\n    directed = []\n    for k in range(84):\n        if k in (40,80):\n            directed.extend([(1,2),('del',111),('null',111),('read',2),('read',111)])\n        directed.append((0,k))\n    for k in range(83,-1,-1):\n        if k in (32,16):\n            directed += [('del',111),('read',111)]\n        directed.append(('null' if k==16 else 'del',k))\n    directed += [('read',0),('del',0)]\n    large = Counter()\n    transitions = run(directed,large)\n    assert [(x['pairs_before'],x['to_width']) for x in transitions]==[(40,8),(80,16),(33,8),(17,4)]\n    controls = {}\n    for flaw in ['late-miss','printing','strict','old-replace','lost','stale','append','missing-count']:\n        try:\n            run(directed,Counter(),flaw)\n        except AssertionError as err:\n            controls[flaw] = err.args[0]\n        else:\n            raise RuntimeError('Missed control '+flaw)\n    return dict(histories_by_length=histories,history_count=sum(histories),small=small,directed=large,\n                transitions=transitions,first_failure_of_each_mutant=controls)\nif __name__=='__main__':\n    print(json.dumps(main(),sort_keys=True))\n\n",
+  "started": "2026-12-31T10:30:14.185912+00:00",
+  "stderr": "",
+  "version": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]"
+}

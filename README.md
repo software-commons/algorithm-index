@@ -18,6 +18,13 @@ The [array study](research/arrays.md) separates a single growth step from
 a prefix of appends. The [sorting study](research/sorting.md) tracks equal
 origins and distinguishes counter cells from other storage.
 
+## Does replacing a value grow the table?
+
+At forty entries in four chains, [replace a value or insert a new key](research/separate-chaining.md).
+The two writes take different branches in this edition. Trace the
+threshold on the way back down and see which answers need the queue
+during a rebuild.
+
 ## What survives when a circular queue shrinks?
 
 Walk through a [wrapped queue](research/circular-queue.md) with two

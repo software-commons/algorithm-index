@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "5995f5092ec08b9e427b84d341bed238475dfa5d2707c970cfb08bedb416bb98",
+  "dimension": "map",
+  "rationale": "Identifies the value and membership result of a successful dictionary lookup."
+}

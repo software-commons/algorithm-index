@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "217382df887c36586c27fedfaf82005f8d7d6598d5667dd1be0971d6bd109845",
+  "dimension": "occupancy",
+  "rationale": "Explains how the table obtains its live count during rebuilding even when several records occupy one destination bucket."
+}

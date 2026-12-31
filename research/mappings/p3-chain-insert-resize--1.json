@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "7eae544a6794d5256430f68db225bdbd4a68031c065d2564a0e26321304fc875",
+  "dimension": "resize",
+  "rationale": "Identifies the requested growth factor and the order of destination selection and storage."
+}

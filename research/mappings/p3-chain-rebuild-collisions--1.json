@@ -1,0 +1,5 @@
+{
+  "claim_sha256": "a84a26c78b8621aa0af22faf4ff8c333958d2d6a7591913e6e823b58505f56f4",
+  "dimension": "collisions",
+  "rationale": "Identifies how the new table processes collisions instead of assuming that a whole old chain retains its bucket."
+}

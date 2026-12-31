@@ -181,6 +181,36 @@ class Offline(unittest.TestCase):
         self.assertEqual(other["answer"]["details"], before["details"])
         self.assertEqual(before, self.ask("filter", **args))
 
+    def test_queue_citations_are_scoped_by_revision(self):
+        rebuild = {f"p3-chain-rebuild-{key}--1" for key in ("map", "occupancy", "collisions")}
+        frontiers = {f"p6-ms-{v}-frontier--1" for v in ("d", "u")}
+        args = dict(operation="rebuild", dimension="map")
+        key = "p3-chain-rebuild-map--1"
+        before = self.ask("filter", **args)
+        self.assertEqual(before["result"]["value"]["matched"], [key])
+        for sources, claims in [(["p6-queue--1"], frontiers), (["p6-queue--2"], rebuild),
+                                (["p6-queue--1", "p6-queue--2"], frontiers | rebuild)]:
+            with self.subTest(sources=sources):
+                result = self.scenario(sources, "filter", **args)
+                self.assertEqual(set(result["affected"]), claims)
+                values = result["answer"]["result"]["value"]
+                self.assertEqual(values["matched"], [] if key in claims else [key])
+                self.assertEqual(values["unresolved"], sorted(claims))
+                self.assertEqual(result["qualification"], "unqualified")
+        self.assertEqual(before, self.ask("filter", **args))
+
+    def test_chain_replacement_needs_both_listings(self):
+        args = dict(id="p3-chain-upsert-resize")
+        for source in ("p3-chain-table--1", "p3-chain-list--1"):
+            result = self.scenario([source], "lookup", **args)
+            self.assertEqual(result["blocked"], ["p3-chain-upsert-resize--1"])
+            self.assertIsNone(result["answer"])
+            self.assertEqual(len(result["affected"]), 19)
+            self.assertTrue(all(k.startswith("p3-chain-") for k in result["affected"]))
+        both = self.scenario(["p3-chain-table--1", "p3-chain-list--1"], "lookup", **args)
+        self.assertEqual(len(both["affected"]), 19)
+        self.assertTrue(all(len(reasons) == 2 for reasons in both["affected"].values()))
+
     def test_remove_every_source(self):
         sources = [Path(path).stem for path in self.files if path.startswith("sces/records/source/")]
         claims = {Path(path).stem for path in self.files if path.startswith("sces/records/claim/")}
@@ -193,7 +223,7 @@ class Offline(unittest.TestCase):
                          dict(matched=[], excluded=[], unresolved=sorted(claims)))
 
     def test_simulation_requires_distinct_exact_revisions_and_pin(self):
-        for sources in (None, [], "p6-queue--1", ["p6-queue"], ["p6-queue--2"], [[]],
+        for sources in (None, [], "p6-queue--1", ["p6-queue"], ["p6-queue--3"], [[]],
                         ["p6-queue--1", "p6-queue--1"], ["p6-queue--1", "missing--1"]):
             with self.subTest(sources=sources), self.assertRaises(DataError):
                 self.scenario(sources, "search", query="frontier")
