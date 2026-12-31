@@ -15,7 +15,8 @@ from tools.projection import project
 def replay(archive):
     expected = {name if "/" in name else "commons_engine/" + name: value
                 for name, value in read(ROOT / "tools/reader-files.json").items()}
-    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py", "OFFLINE.md", *KIT_TERMS):
+    for name in ("algorithm_index/__init__.py", "algorithm_index/__main__.py",
+                 "algorithm_index/withdrawal.py", "OFFLINE.md", *KIT_TERMS):
         expected[name] = sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     with TemporaryDirectory() as folder, ZipFile(archive) as kit:
         names = set(expected) | {"research.zip", "SHA256SUMS"}
@@ -64,6 +65,14 @@ def replay(archive):
             raise ValueError("missing comparison guarantee")
         if "ambiguous" not in ask("lookup", 1, id="Binary lower bound by index")["error"]:
             raise ValueError("ambiguous alias accepted")
+        request = dict(operation="filter", inputs=dict(operation="traverse", dimension="frontier"))
+        scenario = json.loads(call("research.zip", json.dumps(request), "--digest", info["sha256"],
+                                   "--without-source", "p6-queue--1"))
+        expected = ["p6-ms-d-frontier--1", "p6-ms-u-frontier--1"]
+        if (sorted(scenario["affected"]) != expected or scenario["answer"]["details"]
+                or scenario["answer"]["result"]["value"]["unresolved"] != expected
+                or ask("filter", **request["inputs"])["result"]["value"]["matched"] != expected):
+            raise ValueError("incorrect queue withdrawal or historical replay")
         print(info["edition"], info["records"], info["sha256"])
 
 
